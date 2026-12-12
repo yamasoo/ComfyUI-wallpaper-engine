@@ -1,0 +1,3356 @@
+{
+ "id": "cde1afdb-62c8-4645-b154-6403df051764",
+ "revision": 0,
+ "last_node_id": 43,
+ "last_link_id": 68,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "UNETLoader",
+   "pos": [
+    40,
+    4772
+   ],
+   "size": [
+    320,
+    146
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "unet_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "unet_name"
+     }
+    },
+    {
+     "name": "weight_dtype",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "weight_dtype"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "anima-preview.safetensors",
+    "default"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "CLIPLoader",
+   "pos": [
+    40,
+    5008
+   ],
+   "size": [
+    320,
+    178
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "clip_name"
+     }
+    },
+    {
+     "name": "type",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "type"
+     }
+    },
+    {
+     "name": "device",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "device"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      2,
+      29,
+      48,
+      49
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader"
+   },
+   "widgets_values": [
+    "qwen_3_06b_base.safetensors",
+    "lumina2",
+    "default"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "VAELoader",
+   "pos": [
+    40,
+    5276
+   ],
+   "size": [
+    320,
+    114
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "vae_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "vae_name"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      25,
+      35,
+      44,
+      55
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "qwen_image_vae.safetensors"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "ModelSamplingAuraFlow",
+   "pos": [
+    420,
+    4772
+   ],
+   "size": [
+    320,
+    114
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 1
+    },
+    {
+     "name": "shift",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shift"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      30,
+      50
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ModelSamplingAuraFlow"
+   },
+   "widgets_values": [
+    5
+   ]
+  },
+  {
+   "id": 5,
+   "type": "CLIPTextEncode",
+   "pos": [
+    420,
+    4976
+   ],
+   "size": [
+    420,
+    230
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 2
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      32
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "worst quality, bad quality, very displeasing, (extra arms:1.5), (extra legs:1.5), (extra digit:1.5), bad hands, jpeg, watermark, username, score_1, score_2, score_3, score_4, score_5, border, frame, text, logo, speech bubble"
+   ],
+   "title": "Negative prompt (for repainting)"
+  },
+  {
+   "id": 6,
+   "type": "LoadImage",
+   "pos": [
+    40,
+    1380
+   ],
+   "size": [
+    480,
+    440
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "image"
+     }
+    },
+    {
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "link": null,
+     "widget": {
+      "name": "upload"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      3,
+      4,
+      6,
+      8,
+      13,
+      15,
+      21,
+      36,
+      40,
+      56,
+      68
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "title": "Finished image (just pick the picture, no painting)"
+  },
+  {
+   "id": 7,
+   "type": "MangaPersonMask",
+   "pos": [
+    580,
+    1380
+   ],
+   "size": [
+    423,
+    146
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 3
+    },
+    {
+     "name": "model",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "model"
+     }
+    },
+    {
+     "name": "auto_download",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "auto_download"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MangaPersonMask"
+   },
+   "widgets_values": [
+    "anime_seg/isnetis.onnx",
+    true
+   ],
+   "title": "Person mask (ISNet anime segmentation)"
+  },
+  {
+   "id": 8,
+   "type": "MangaDepthMask",
+   "pos": [
+    580,
+    1616
+   ],
+   "size": [
+    363,
+    146
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 4
+    },
+    {
+     "name": "model",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "model"
+     }
+    },
+    {
+     "name": "auto_download",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "auto_download"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      5
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MangaDepthMask"
+   },
+   "widgets_values": [
+    "depth_anything_v2_small/model.onnx",
+    true
+   ],
+   "title": "Depth (Depth Anything V2 Small)"
+  },
+  {
+   "id": 9,
+   "type": "MaskToImage",
+   "pos": [
+    1063,
+    1380
+   ],
+   "size": [
+    320,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 5
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MaskToImage"
+   },
+   "title": "Depth → image"
+  },
+  {
+   "id": 10,
+   "type": "T2VN_SceneConfig",
+   "pos": [
+    1443,
+    1380
+   ],
+   "size": [
+    397,
+    274
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "preset",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "preset"
+     }
+    },
+    {
+     "name": "mood",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "mood"
+     }
+    },
+    {
+     "name": "wind_level",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "wind_level"
+     }
+    },
+    {
+     "name": "sun_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "sun_x"
+     }
+    },
+    {
+     "name": "sun_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "sun_y"
+     }
+    },
+    {
+     "name": "export_wallpaper_engine",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "export_wallpaper_engine"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "config",
+     "type": "T2VN_CONFIG",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_SceneConfig"
+   },
+   "widgets_values": [
+    "晴·光塵 | clear",
+    "依預設",
+    -1,
+    0.9,
+    0.05,
+    false
+   ],
+   "title": "Scene config (preset / mood / wind)"
+  },
+  {
+   "id": 11,
+   "type": "T2VN_SceneMaps",
+   "pos": [
+    1443,
+    1744
+   ],
+   "size": [
+    340,
+    136
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "background",
+     "type": "IMAGE",
+     "link": 6
+    },
+    {
+     "name": "guess_water",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "guess_water"
+     }
+    },
+    {
+     "name": "depth",
+     "type": "IMAGE",
+     "link": 7,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "maps",
+     "type": "IMAGE",
+     "links": [
+      11
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_SceneMaps"
+   },
+   "widgets_values": [
+    false
+   ],
+   "title": "Scene maps"
+  },
+  {
+   "id": 12,
+   "type": "T2VN_SceneBuildWhole",
+   "pos": [
+    1900,
+    1380
+   ],
+   "size": [
+    340,
+    482
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 8
+    },
+    {
+     "name": "config",
+     "type": "T2VN_CONFIG",
+     "link": 9
+    },
+    {
+     "name": "name",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "name"
+     }
+    },
+    {
+     "name": "character_mask",
+     "type": "MASK",
+     "link": 10,
+     "shape": 7
+    },
+    {
+     "name": "maps",
+     "type": "IMAGE",
+     "link": 11,
+     "shape": 7
+    },
+    {
+     "name": "mask_grow",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "mask_grow"
+     },
+     "shape": 7
+    },
+    {
+     "name": "mask_feather",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "mask_feather"
+     },
+     "shape": 7
+    },
+    {
+     "name": "mask_max_cover",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "mask_max_cover"
+     },
+     "shape": 7
+    },
+    {
+     "name": "motion_mask",
+     "type": "MASK",
+     "link": 19,
+     "shape": 7
+    },
+    {
+     "name": "motion_blur",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "motion_blur"
+     },
+     "shape": 7
+    },
+    {
+     "name": "eyes_image",
+     "type": "IMAGE",
+     "link": 60,
+     "shape": 7
+    },
+    {
+     "name": "eye_mask",
+     "type": "MASK",
+     "link": 61,
+     "shape": 7
+    },
+    {
+     "name": "mouth_image",
+     "type": "IMAGE",
+     "link": 62,
+     "shape": 7
+    },
+    {
+     "name": "mouth_mask",
+     "type": "MASK",
+     "link": 63,
+     "shape": 7
+    },
+    {
+     "name": "motion_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "motion_strength"
+     },
+     "shape": 7
+    },
+    {
+     "name": "root_fix_percent",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "root_fix_percent"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "html_path",
+     "type": "STRING",
+     "links": [
+      12,
+      64,
+      65,
+      66,
+      67
+     ]
+    },
+    {
+     "name": "wallpaper_engine_dir",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_SceneBuildWhole"
+   },
+   "widgets_values": [
+    "scene_whole_manual",
+    8,
+    1.0,
+    0.95,
+    12,
+    1.0,
+    4.0
+   ],
+   "title": "Scene build (whole image)"
+  },
+  {
+   "id": 13,
+   "type": "PreviewAny",
+   "pos": [
+    2300,
+    1380
+   ],
+   "size": [
+    420,
+    200
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "source",
+     "type": "*",
+     "link": 12
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "title": "HTML path"
+  },
+  {
+   "id": 14,
+   "type": "LoadImage",
+   "pos": [
+    40,
+    2096
+   ],
+   "size": [
+    380,
+    440
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "image"
+     }
+    },
+    {
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "link": null,
+     "widget": {
+      "name": "upload"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": null
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      14
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "title": "[Hair] mask (paint in MaskEditor)"
+  },
+  {
+   "id": 15,
+   "type": "LoadImage",
+   "pos": [
+    40,
+    2626
+   ],
+   "size": [
+    380,
+    440
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "image"
+     }
+    },
+    {
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "link": null,
+     "widget": {
+      "name": "upload"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": null
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      16
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "title": "[Clothes] mask (muted by default)"
+  },
+  {
+   "id": 16,
+   "type": "LoadImage",
+   "pos": [
+    40,
+    3282
+   ],
+   "size": [
+    380,
+    440
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "image"
+     }
+    },
+    {
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "link": null,
+     "widget": {
+      "name": "upload"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": null
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      22,
+      41
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "title": "[Eyes] mask (paint in MaskEditor)"
+  },
+  {
+   "id": 17,
+   "type": "LoadImage",
+   "pos": [
+    40,
+    3812
+   ],
+   "size": [
+    389,
+    440
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "image"
+     }
+    },
+    {
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "link": null,
+     "widget": {
+      "name": "upload"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": null
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      23,
+      42
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "title": "[Mouth] mask (paint in MaskEditor)"
+  },
+  {
+   "id": 18,
+   "type": "T2VN_MotionMask",
+   "pos": [
+    1020,
+    2096
+   ],
+   "size": [
+    480,
+    352
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "mode"
+     }
+    },
+    {
+     "name": "auto_mask",
+     "type": "MASK",
+     "link": 17,
+     "shape": 7
+    },
+    {
+     "name": "paint_mask",
+     "type": "MASK",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "skin_mask",
+     "type": "MASK",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "protect_mask",
+     "type": "MASK",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "extra_mask",
+     "type": "MASK",
+     "link": 18,
+     "shape": 7
+    },
+    {
+     "name": "person_mask",
+     "type": "MASK",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "min_area_percent",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "min_area_percent"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shrink",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "shrink"
+     },
+     "shape": 7
+    },
+    {
+     "name": "feather",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "feather"
+     },
+     "shape": 7
+    },
+    {
+     "name": "edge_band_percent",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "edge_band_percent"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "motion_mask",
+     "type": "MASK",
+     "links": [
+      19,
+      20
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_MotionMask"
+   },
+   "widgets_values": [
+    "只用自動",
+    0.0,
+    0,
+    0,
+    0.0
+   ],
+   "title": "Sway mask = hair + clothes (hand-painted, no auto guessing)"
+  },
+  {
+   "id": 19,
+   "type": "T2VN_MaskRefine",
+   "pos": [
+    480,
+    2096
+   ],
+   "size": [
+    480,
+    232
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 13
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 14
+    },
+    {
+     "name": "mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "mode"
+     }
+    },
+    {
+     "name": "tolerance",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "tolerance"
+     }
+    },
+    {
+     "name": "grow",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "grow"
+     }
+    },
+    {
+     "name": "smooth",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "smooth"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "mask",
+     "type": "MASK",
+     "links": [
+      17
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_MaskRefine"
+   },
+   "widgets_values": [
+    "顏色相近（擴張＋收緊）",
+    24.0,
+    24,
+    2
+   ],
+   "title": "Hair: color refine (a rough stroke is enough)"
+  },
+  {
+   "id": 20,
+   "type": "T2VN_MaskRefine",
+   "pos": [
+    480,
+    2626
+   ],
+   "size": [
+    480,
+    232
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 15
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 16
+    },
+    {
+     "name": "mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "mode"
+     }
+    },
+    {
+     "name": "tolerance",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "tolerance"
+     }
+    },
+    {
+     "name": "grow",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "grow"
+     }
+    },
+    {
+     "name": "smooth",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "smooth"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "mask",
+     "type": "MASK",
+     "links": [
+      18
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_MaskRefine"
+   },
+   "widgets_values": [
+    "顏色相近（擴張＋收緊）",
+    24.0,
+    24,
+    2
+   ],
+   "title": "Clothes: color refine (muted with the clothes)"
+  },
+  {
+   "id": 21,
+   "type": "MaskPreview",
+   "pos": [
+    1560,
+    2096
+   ],
+   "size": [
+    380,
+    400
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 20
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MaskPreview"
+   },
+   "title": "Sway mask preview (white = moves)"
+  },
+  {
+   "id": 22,
+   "type": "T2VN_FaceCrop",
+   "pos": [
+    489,
+    3282
+   ],
+   "size": [
+    340,
+    254
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 21
+    },
+    {
+     "name": "eye_mask",
+     "type": "MASK",
+     "link": 22
+    },
+    {
+     "name": "target",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "target"
+     }
+    },
+    {
+     "name": "padding",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "padding"
+     }
+    },
+    {
+     "name": "size",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "size"
+     }
+    },
+    {
+     "name": "mouth_mask",
+     "type": "MASK",
+     "link": 23,
+     "shape": 7
+    },
+    {
+     "name": "angle",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "angle"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "crop",
+     "type": "IMAGE",
+     "links": [
+      24
+     ]
+    },
+    {
+     "name": "crop_mask",
+     "type": "MASK",
+     "links": [
+      26,
+      39
+     ]
+    },
+    {
+     "name": "face_info",
+     "type": "T2VN_FACE",
+     "links": [
+      38
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_FaceCrop"
+   },
+   "widgets_values": [
+    "眼睛",
+    0.5,
+    512,
+    999.0
+   ],
+   "title": "Face crop, upright (eyes)"
+  },
+  {
+   "id": 23,
+   "type": "VAEEncode",
+   "pos": [
+    889,
+    3282
+   ],
+   "size": [
+    320,
+    104
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 24
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 25
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      27
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEEncode"
+   }
+  },
+  {
+   "id": 24,
+   "type": "GrowMask",
+   "pos": [
+    889,
+    3476
+   ],
+   "size": [
+    320,
+    146
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 26
+    },
+    {
+     "name": "expand",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "expand"
+     }
+    },
+    {
+     "name": "tapered_corners",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "tapered_corners"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      28
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "GrowMask"
+   },
+   "widgets_values": [
+    16,
+    true
+   ],
+   "title": "Grow the repaint area"
+  },
+  {
+   "id": 25,
+   "type": "SetLatentNoiseMask",
+   "pos": [
+    1269,
+    3282
+   ],
+   "size": [
+    320,
+    104
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 27
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 28
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      33
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SetLatentNoiseMask"
+   }
+  },
+  {
+   "id": 26,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1269,
+    3476
+   ],
+   "size": [
+    420,
+    230
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 29
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      31
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "newest, masterpiece, best quality, 1girl, closed eyes, eyes closed, eyelashes"
+   ],
+   "title": "Repaint prompt (eyes)"
+  },
+  {
+   "id": 27,
+   "type": "KSampler",
+   "pos": [
+    1809,
+    3282
+   ],
+   "size": [
+    330,
+    372
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 30
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 31
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 32
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 33
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "steps",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "steps"
+     }
+    },
+    {
+     "name": "cfg",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "cfg"
+     }
+    },
+    {
+     "name": "sampler_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "sampler_name"
+     }
+    },
+    {
+     "name": "scheduler",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "scheduler"
+     }
+    },
+    {
+     "name": "denoise",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "denoise"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      34
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    0,
+    "randomize",
+    24,
+    4.0,
+    "er_sde",
+    "simple",
+    0.7
+   ],
+   "title": "Repaint (eyes)"
+  },
+  {
+   "id": 28,
+   "type": "VAEDecode",
+   "pos": [
+    2199,
+    3282
+   ],
+   "size": [
+    320,
+    104
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 34
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 35
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      37
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 29,
+   "type": "T2VN_FacePaste",
+   "pos": [
+    2579,
+    3282
+   ],
+   "size": [
+    340,
+    212
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "original",
+     "type": "IMAGE",
+     "link": 36
+    },
+    {
+     "name": "edited",
+     "type": "IMAGE",
+     "link": 37
+    },
+    {
+     "name": "face_info",
+     "type": "T2VN_FACE",
+     "link": 38
+    },
+    {
+     "name": "feather",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "feather"
+     }
+    },
+    {
+     "name": "grow",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "grow"
+     }
+    },
+    {
+     "name": "paste_mask",
+     "type": "MASK",
+     "link": 39,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      60
+     ]
+    },
+    {
+     "name": "blend_mask",
+     "type": "MASK",
+     "links": [
+      61
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_FacePaste"
+   },
+   "widgets_values": [
+    3.0,
+    2
+   ],
+   "title": "Face paste (eyes)"
+  },
+  {
+   "id": 30,
+   "type": "T2VN_FaceCrop",
+   "pos": [
+    489,
+    3812
+   ],
+   "size": [
+    340,
+    254
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 40
+    },
+    {
+     "name": "eye_mask",
+     "type": "MASK",
+     "link": 41
+    },
+    {
+     "name": "target",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "target"
+     }
+    },
+    {
+     "name": "padding",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "padding"
+     }
+    },
+    {
+     "name": "size",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "size"
+     }
+    },
+    {
+     "name": "mouth_mask",
+     "type": "MASK",
+     "link": 42,
+     "shape": 7
+    },
+    {
+     "name": "angle",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "angle"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "crop",
+     "type": "IMAGE",
+     "links": [
+      43
+     ]
+    },
+    {
+     "name": "crop_mask",
+     "type": "MASK",
+     "links": [
+      45,
+      59
+     ]
+    },
+    {
+     "name": "face_info",
+     "type": "T2VN_FACE",
+     "links": [
+      58
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_FaceCrop"
+   },
+   "widgets_values": [
+    "嘴",
+    0.5,
+    512,
+    999.0
+   ],
+   "title": "Face crop, upright (mouth)"
+  },
+  {
+   "id": 31,
+   "type": "VAEEncode",
+   "pos": [
+    889,
+    3812
+   ],
+   "size": [
+    320,
+    104
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 43
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 44
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      46
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEEncode"
+   }
+  },
+  {
+   "id": 32,
+   "type": "GrowMask",
+   "pos": [
+    889,
+    4006
+   ],
+   "size": [
+    320,
+    146
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 45
+    },
+    {
+     "name": "expand",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "expand"
+     }
+    },
+    {
+     "name": "tapered_corners",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "tapered_corners"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      47
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "GrowMask"
+   },
+   "widgets_values": [
+    8,
+    true
+   ],
+   "title": "Grow the repaint area"
+  },
+  {
+   "id": 33,
+   "type": "SetLatentNoiseMask",
+   "pos": [
+    1269,
+    3812
+   ],
+   "size": [
+    320,
+    104
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 46
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 47
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      53
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SetLatentNoiseMask"
+   }
+  },
+  {
+   "id": 34,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1269,
+    4006
+   ],
+   "size": [
+    420,
+    230
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 48
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      51
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "newest, masterpiece, best quality, 1girl, mouth slightly open, small parted lips, matte lips, flat shading, soft shadow, small mouth opening"
+   ],
+   "title": "Repaint prompt (mouth)"
+  },
+  {
+   "id": 35,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1269,
+    4326
+   ],
+   "size": [
+    480,
+    230
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 49
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      52
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "worst quality, bad quality, very displeasing, (extra arms:1.5), (extra legs:1.5), (extra digit:1.5), bad hands, jpeg, watermark, username, score_1, score_2, score_3, score_4, score_5, border, frame, text, logo, speech bubble, wide open mouth, big open mouth, shouting, teeth, tongue, saliva, wet lips, glossy lips, lip gloss, shiny, specular highlight, reflection, glare"
+   ],
+   "title": "Negative prompt (mouth: no glare / teeth / wide opening)"
+  },
+  {
+   "id": 36,
+   "type": "KSampler",
+   "pos": [
+    1809,
+    3812
+   ],
+   "size": [
+    330,
+    372
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 50
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 51
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 52
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 53
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "steps",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "steps"
+     }
+    },
+    {
+     "name": "cfg",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "cfg"
+     }
+    },
+    {
+     "name": "sampler_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "sampler_name"
+     }
+    },
+    {
+     "name": "scheduler",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "scheduler"
+     }
+    },
+    {
+     "name": "denoise",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "denoise"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      54
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    0,
+    "randomize",
+    24,
+    4.0,
+    "er_sde",
+    "simple",
+    0.5
+   ],
+   "title": "Repaint (mouth)"
+  },
+  {
+   "id": 37,
+   "type": "VAEDecode",
+   "pos": [
+    2199,
+    3812
+   ],
+   "size": [
+    320,
+    104
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 54
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 55
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      57
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 38,
+   "type": "T2VN_FacePaste",
+   "pos": [
+    2579,
+    3812
+   ],
+   "size": [
+    340,
+    212
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "original",
+     "type": "IMAGE",
+     "link": 56
+    },
+    {
+     "name": "edited",
+     "type": "IMAGE",
+     "link": 57
+    },
+    {
+     "name": "face_info",
+     "type": "T2VN_FACE",
+     "link": 58
+    },
+    {
+     "name": "feather",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "feather"
+     }
+    },
+    {
+     "name": "grow",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "grow"
+     }
+    },
+    {
+     "name": "paste_mask",
+     "type": "MASK",
+     "link": 59,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      62
+     ]
+    },
+    {
+     "name": "blend_mask",
+     "type": "MASK",
+     "links": [
+      63
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_FacePaste"
+   },
+   "widgets_values": [
+    3.0,
+    2
+   ],
+   "title": "Face paste (mouth)"
+  },
+  {
+   "id": 39,
+   "type": "T2VN_SceneRender",
+   "pos": [
+    40,
+    5606
+   ],
+   "size": [
+    431,
+    274
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "html_path",
+     "type": "STRING",
+     "link": 64
+    },
+    {
+     "name": "format",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "format"
+     }
+    },
+    {
+     "name": "seconds",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "seconds"
+     }
+    },
+    {
+     "name": "fps",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "fps"
+     }
+    },
+    {
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "browser_path",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "browser_path"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "output_path",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_SceneRender"
+   },
+   "widgets_values": [
+    "mp4",
+    12.0,
+    30,
+    1920,
+    1080,
+    ""
+   ],
+   "title": "Output MP4 video, seamless loop (muted)"
+  },
+  {
+   "id": 40,
+   "type": "T2VN_SceneRender",
+   "pos": [
+    531,
+    5606
+   ],
+   "size": [
+    380,
+    274
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "html_path",
+     "type": "STRING",
+     "link": 65
+    },
+    {
+     "name": "format",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "format"
+     }
+    },
+    {
+     "name": "seconds",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "seconds"
+     }
+    },
+    {
+     "name": "fps",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "fps"
+     }
+    },
+    {
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "browser_path",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "browser_path"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "output_path",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_SceneRender"
+   },
+   "widgets_values": [
+    "gif",
+    12.0,
+    30,
+    1920,
+    1080,
+    ""
+   ],
+   "title": "Output GIF, seamless loop (muted)"
+  },
+  {
+   "id": 41,
+   "type": "T2VN_SceneRender",
+   "pos": [
+    971,
+    5606
+   ],
+   "size": [
+    340,
+    274
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "html_path",
+     "type": "STRING",
+     "link": 66
+    },
+    {
+     "name": "format",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "format"
+     }
+    },
+    {
+     "name": "seconds",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "seconds"
+     }
+    },
+    {
+     "name": "fps",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "fps"
+     }
+    },
+    {
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "browser_path",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "browser_path"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "output_path",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_SceneRender"
+   },
+   "widgets_values": [
+    "still",
+    12.0,
+    30,
+    1920,
+    1080,
+    ""
+   ],
+   "title": "Output a single PNG (muted)"
+  },
+  {
+   "id": 42,
+   "type": "T2VN_SceneExportWE",
+   "pos": [
+    1371,
+    5606
+   ],
+   "size": [
+    431,
+    168
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "html_path",
+     "type": "STRING",
+     "link": 67
+    },
+    {
+     "name": "title",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "title"
+     }
+    },
+    {
+     "name": "preview",
+     "type": "IMAGE",
+     "link": 68,
+     "shape": 7
+    },
+    {
+     "name": "projects_dir",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "projects_dir"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "wallpaper_engine_dir",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_SceneExportWE"
+   },
+   "widgets_values": [
+    "Whole Image Animated Scene (hand-painted masks)",
+    ""
+   ],
+   "title": "Export Wallpaper Engine project (muted)"
+  },
+  {
+   "id": 43,
+   "type": "Note",
+   "pos": [
+    40,
+    86
+   ],
+   "size": [
+    560,
+    1078
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "Note"
+   },
+   "widgets_values": [
+    "[Whole image, hand-painted masks] Start from an existing picture and paint four masks yourself: hair, eyes, mouth, clothes.\n1. Copy the picture to ComfyUI/input. Pick the same picture in the \"Finished image\" node and in all four mask LoadImage nodes.\n2. Right-click each mask node → Open in MaskEditor, paint that part with the brush and press Save (the image field becomes clipspace/…painted-masked…). Any shape works, including lying or side-lying poses.\n   Hair: strands that should blow in the wind. Eyes / mouth: where it blinks and where it opens. Clothes: skirt hem, ribbons, … (muted by default — press Ctrl+M to enable).\n   Hair and clothes only need a ROUGH stroke: the color-refine node samples the main colors under your stroke and selects similar-colored pixels nearby (like a magic wand). Lower `tolerance` if it leaks into the background, raise it if it misses parts; switch `mode` to \"shrink only\" if you painted precisely.\n3. The sway area uses only the hair (+ clothes) you painted, with no automatic guessing. The eye and mouth masks are used to compute the face angle, rotate the face upright, repaint it and paste it back.\n• Blinking needs only the eyes; opening the mouth also needs the mouth. The face angle needs BOTH (with only one, 0° is assumed).\n• The person mask and depth are still automatic (Manga-Screentone) because the whole picture must be split into a character layer.\n• `motion_strength` and `root_fix_percent` (keeps hair still near the body) on the Scene build node tune how the sway feels.\n• Repainting uses the Anima loader at the bottom; edit the prompts. Eyes: denoise 0.7, grow 16 px. Mouth: denoise 0.5, grow 8 px, with its own negative prompt against glare, teeth and wide openings. If the mouth is still too big, lower its denoise (0.4) or paint a smaller mouth mask.\n• Only the HTML is written by default; MP4, GIF, single PNG and Wallpaper Engine are at the bottom, all muted. For Wallpaper Engine enter your projects\\myprojects folder; never drag the files into \"Create Wallpaper\".\n\n[Required files]\n• diffusion_models/anima-preview.safetensors (Anima — pick your own Anima checkpoint in the node)\n• text_encoders/qwen_3_06b_base.safetensors (type: lumina2)\n• vae/qwen_image_vae.safetensors\n• Manga-Screentone: https://github.com/yamasoo/ComfyUI-Manga-Screentone"
+   ],
+   "title": "Notes"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   4,
+   0,
+   "MODEL"
+  ],
+  [
+   2,
+   2,
+   0,
+   5,
+   0,
+   "CLIP"
+  ],
+  [
+   3,
+   6,
+   0,
+   7,
+   0,
+   "IMAGE"
+  ],
+  [
+   4,
+   6,
+   0,
+   8,
+   0,
+   "IMAGE"
+  ],
+  [
+   5,
+   8,
+   0,
+   9,
+   0,
+   "MASK"
+  ],
+  [
+   6,
+   6,
+   0,
+   11,
+   0,
+   "IMAGE"
+  ],
+  [
+   7,
+   9,
+   0,
+   11,
+   2,
+   "IMAGE"
+  ],
+  [
+   8,
+   6,
+   0,
+   12,
+   0,
+   "IMAGE"
+  ],
+  [
+   9,
+   10,
+   0,
+   12,
+   1,
+   "T2VN_CONFIG"
+  ],
+  [
+   10,
+   7,
+   0,
+   12,
+   3,
+   "MASK"
+  ],
+  [
+   11,
+   11,
+   0,
+   12,
+   4,
+   "IMAGE"
+  ],
+  [
+   12,
+   12,
+   0,
+   13,
+   0,
+   "STRING"
+  ],
+  [
+   13,
+   6,
+   0,
+   19,
+   0,
+   "IMAGE"
+  ],
+  [
+   14,
+   14,
+   1,
+   19,
+   1,
+   "MASK"
+  ],
+  [
+   15,
+   6,
+   0,
+   20,
+   0,
+   "IMAGE"
+  ],
+  [
+   16,
+   15,
+   1,
+   20,
+   1,
+   "MASK"
+  ],
+  [
+   17,
+   19,
+   0,
+   18,
+   1,
+   "MASK"
+  ],
+  [
+   18,
+   20,
+   0,
+   18,
+   5,
+   "MASK"
+  ],
+  [
+   19,
+   18,
+   0,
+   12,
+   8,
+   "MASK"
+  ],
+  [
+   20,
+   18,
+   0,
+   21,
+   0,
+   "MASK"
+  ],
+  [
+   21,
+   6,
+   0,
+   22,
+   0,
+   "IMAGE"
+  ],
+  [
+   22,
+   16,
+   1,
+   22,
+   1,
+   "MASK"
+  ],
+  [
+   23,
+   17,
+   1,
+   22,
+   5,
+   "MASK"
+  ],
+  [
+   24,
+   22,
+   0,
+   23,
+   0,
+   "IMAGE"
+  ],
+  [
+   25,
+   3,
+   0,
+   23,
+   1,
+   "VAE"
+  ],
+  [
+   26,
+   22,
+   1,
+   24,
+   0,
+   "MASK"
+  ],
+  [
+   27,
+   23,
+   0,
+   25,
+   0,
+   "LATENT"
+  ],
+  [
+   28,
+   24,
+   0,
+   25,
+   1,
+   "MASK"
+  ],
+  [
+   29,
+   2,
+   0,
+   26,
+   0,
+   "CLIP"
+  ],
+  [
+   30,
+   4,
+   0,
+   27,
+   0,
+   "MODEL"
+  ],
+  [
+   31,
+   26,
+   0,
+   27,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   32,
+   5,
+   0,
+   27,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   33,
+   25,
+   0,
+   27,
+   3,
+   "LATENT"
+  ],
+  [
+   34,
+   27,
+   0,
+   28,
+   0,
+   "LATENT"
+  ],
+  [
+   35,
+   3,
+   0,
+   28,
+   1,
+   "VAE"
+  ],
+  [
+   36,
+   6,
+   0,
+   29,
+   0,
+   "IMAGE"
+  ],
+  [
+   37,
+   28,
+   0,
+   29,
+   1,
+   "IMAGE"
+  ],
+  [
+   38,
+   22,
+   2,
+   29,
+   2,
+   "T2VN_FACE"
+  ],
+  [
+   39,
+   22,
+   1,
+   29,
+   5,
+   "MASK"
+  ],
+  [
+   40,
+   6,
+   0,
+   30,
+   0,
+   "IMAGE"
+  ],
+  [
+   41,
+   16,
+   1,
+   30,
+   1,
+   "MASK"
+  ],
+  [
+   42,
+   17,
+   1,
+   30,
+   5,
+   "MASK"
+  ],
+  [
+   43,
+   30,
+   0,
+   31,
+   0,
+   "IMAGE"
+  ],
+  [
+   44,
+   3,
+   0,
+   31,
+   1,
+   "VAE"
+  ],
+  [
+   45,
+   30,
+   1,
+   32,
+   0,
+   "MASK"
+  ],
+  [
+   46,
+   31,
+   0,
+   33,
+   0,
+   "LATENT"
+  ],
+  [
+   47,
+   32,
+   0,
+   33,
+   1,
+   "MASK"
+  ],
+  [
+   48,
+   2,
+   0,
+   34,
+   0,
+   "CLIP"
+  ],
+  [
+   49,
+   2,
+   0,
+   35,
+   0,
+   "CLIP"
+  ],
+  [
+   50,
+   4,
+   0,
+   36,
+   0,
+   "MODEL"
+  ],
+  [
+   51,
+   34,
+   0,
+   36,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   52,
+   35,
+   0,
+   36,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   53,
+   33,
+   0,
+   36,
+   3,
+   "LATENT"
+  ],
+  [
+   54,
+   36,
+   0,
+   37,
+   0,
+   "LATENT"
+  ],
+  [
+   55,
+   3,
+   0,
+   37,
+   1,
+   "VAE"
+  ],
+  [
+   56,
+   6,
+   0,
+   38,
+   0,
+   "IMAGE"
+  ],
+  [
+   57,
+   37,
+   0,
+   38,
+   1,
+   "IMAGE"
+  ],
+  [
+   58,
+   30,
+   2,
+   38,
+   2,
+   "T2VN_FACE"
+  ],
+  [
+   59,
+   30,
+   1,
+   38,
+   5,
+   "MASK"
+  ],
+  [
+   60,
+   29,
+   0,
+   12,
+   10,
+   "IMAGE"
+  ],
+  [
+   61,
+   29,
+   1,
+   12,
+   11,
+   "MASK"
+  ],
+  [
+   62,
+   38,
+   0,
+   12,
+   12,
+   "IMAGE"
+  ],
+  [
+   63,
+   38,
+   1,
+   12,
+   13,
+   "MASK"
+  ],
+  [
+   64,
+   12,
+   0,
+   39,
+   0,
+   "STRING"
+  ],
+  [
+   65,
+   12,
+   0,
+   40,
+   0,
+   "STRING"
+  ],
+  [
+   66,
+   12,
+   0,
+   41,
+   0,
+   "STRING"
+  ],
+  [
+   67,
+   12,
+   0,
+   42,
+   0,
+   "STRING"
+  ],
+  [
+   68,
+   6,
+   0,
+   42,
+   2,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "Notes",
+   "bounding": [
+    0,
+    0,
+    640,
+    1204
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "1 Finished image → person mask / depth (automatic) → scene build",
+   "bounding": [
+    0,
+    1294,
+    2760,
+    626
+   ],
+   "color": "#a1309b",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "2 Paint hair / clothes → color refine → sway mask",
+   "bounding": [
+    0,
+    2010,
+    1980,
+    1096
+   ],
+   "color": "#88A",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "3 Paint eyes / mouth → repaint eyes and mouth",
+   "bounding": [
+    0,
+    3196,
+    2959,
+    1400
+   ],
+   "color": "#6a8f4e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "4 Model for repainting",
+   "bounding": [
+    0,
+    4686,
+    880,
+    744
+   ],
+   "color": "#b58b2a",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 6,
+   "title": "Other outputs (all muted by default — select and press Ctrl+M to enable)",
+   "bounding": [
+    0,
+    5520,
+    1842,
+    400
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "title": "public_whole_image_manual"
+ },
+ "version": 0.4
+}

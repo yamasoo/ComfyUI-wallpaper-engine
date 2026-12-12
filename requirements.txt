@@ -1,0 +1,5 @@
+# ComfyUI 本來就有 numpy、Pillow、torch。其餘：
+scipy
+# 遮罩／臉部節點與場景清理還需要 opencv（刻意不自動安裝，避免蓋掉你已經裝的 opencv-python）：
+#   pip install opencv-python-headless
+# 渲染 MP4／GIF／PNG 另外需要：pip install playwright（再 playwright install chromium）與系統的 ffmpeg

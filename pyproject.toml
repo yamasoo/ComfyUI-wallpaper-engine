@@ -1,0 +1,19 @@
+[project]
+name = "comfyui-wallpaper-engine"
+description = "Turn a picture, or a background + transparent character, into a looping animated scene: parallax, god rays, mist, particles, wind, blinking and talking. Outputs a single-file WebGL2 HTML, a Wallpaper Engine project, or seamless MP4 / GIF. Hair / clothes sway with hand-painted or color-refined masks, and lying poses work (face rotated upright for eye / mouth repaint). 動態場景・Wallpaper Engine 桌布・眨眼說話 / 動く壁紙・まばたき・口パク"
+version = "0.1.0"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = []
+classifiers = [
+  "Operating System :: OS Independent",
+]
+
+[project.urls]
+Repository = "https://github.com/yamasoo/ComfyUI-wallpaper-engine"
+Documentation = "https://github.com/yamasoo/ComfyUI-wallpaper-engine#readme"
+"Bug Tracker" = "https://github.com/yamasoo/ComfyUI-wallpaper-engine/issues"
+
+[tool.comfy]
+PublisherId = "yamasoo"
+DisplayName = "Wallpaper Engine Scene"

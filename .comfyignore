@@ -1,0 +1,4 @@
+# 發佈到 Comfy Registry 時不打包（.gitignore 的語法）
+.github/
+__pycache__/
+*.py[cod]

@@ -1,0 +1,3356 @@
+{
+ "id": "f1598847-a77b-4aa0-b332-55847d433611",
+ "revision": 0,
+ "last_node_id": 43,
+ "last_link_id": 68,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "UNETLoader",
+   "pos": [
+    40,
+    4724
+   ],
+   "size": [
+    320,
+    146
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "unet_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "unet_name"
+     }
+    },
+    {
+     "name": "weight_dtype",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "weight_dtype"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "anima-preview.safetensors",
+    "default"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "CLIPLoader",
+   "pos": [
+    40,
+    4960
+   ],
+   "size": [
+    320,
+    178
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "clip_name"
+     }
+    },
+    {
+     "name": "type",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "type"
+     }
+    },
+    {
+     "name": "device",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "device"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      2,
+      29,
+      48,
+      49
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader"
+   },
+   "widgets_values": [
+    "qwen_3_06b_base.safetensors",
+    "lumina2",
+    "default"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "VAELoader",
+   "pos": [
+    40,
+    5228
+   ],
+   "size": [
+    320,
+    114
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "vae_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "vae_name"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      25,
+      35,
+      44,
+      55
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "qwen_image_vae.safetensors"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "ModelSamplingAuraFlow",
+   "pos": [
+    420,
+    4724
+   ],
+   "size": [
+    320,
+    114
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 1
+    },
+    {
+     "name": "shift",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shift"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      30,
+      50
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ModelSamplingAuraFlow"
+   },
+   "widgets_values": [
+    5
+   ]
+  },
+  {
+   "id": 5,
+   "type": "CLIPTextEncode",
+   "pos": [
+    420,
+    4928
+   ],
+   "size": [
+    420,
+    230
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 2
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      32
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "worst quality, bad quality, very displeasing, (extra arms:1.5), (extra legs:1.5), (extra digit:1.5), bad hands, jpeg, watermark, username, score_1, score_2, score_3, score_4, score_5, border, frame, text, logo, speech bubble"
+   ],
+   "title": "ネガティブプロンプト（描き直し用）"
+  },
+  {
+   "id": 6,
+   "type": "LoadImage",
+   "pos": [
+    40,
+    1332
+   ],
+   "size": [
+    370,
+    440
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "image"
+     }
+    },
+    {
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "link": null,
+     "widget": {
+      "name": "upload"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      3,
+      4,
+      6,
+      8,
+      13,
+      15,
+      21,
+      36,
+      40,
+      56,
+      68
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "title": "完成画像（画像を選ぶだけ・塗り不要）"
+  },
+  {
+   "id": 7,
+   "type": "MangaPersonMask",
+   "pos": [
+    470,
+    1332
+   ],
+   "size": [
+    331,
+    146
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 3
+    },
+    {
+     "name": "model",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "model"
+     }
+    },
+    {
+     "name": "auto_download",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "auto_download"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MangaPersonMask"
+   },
+   "widgets_values": [
+    "anime_seg/isnetis.onnx",
+    true
+   ],
+   "title": "人物マスク（ISNet アニメ人物）"
+  },
+  {
+   "id": 8,
+   "type": "MangaDepthMask",
+   "pos": [
+    470,
+    1568
+   ],
+   "size": [
+    355,
+    146
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 4
+    },
+    {
+     "name": "model",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "model"
+     }
+    },
+    {
+     "name": "auto_download",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "auto_download"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      5
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MangaDepthMask"
+   },
+   "widgets_values": [
+    "depth_anything_v2_small/model.onnx",
+    true
+   ],
+   "title": "深度（Depth Anything V2 Small）"
+  },
+  {
+   "id": 9,
+   "type": "MaskToImage",
+   "pos": [
+    885,
+    1332
+   ],
+   "size": [
+    320,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 5
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MaskToImage"
+   },
+   "title": "深度 → 画像"
+  },
+  {
+   "id": 10,
+   "type": "T2VN_SceneConfig",
+   "pos": [
+    1265,
+    1332
+   ],
+   "size": [
+    370,
+    274
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "preset",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "preset"
+     }
+    },
+    {
+     "name": "mood",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "mood"
+     }
+    },
+    {
+     "name": "wind_level",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "wind_level"
+     }
+    },
+    {
+     "name": "sun_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "sun_x"
+     }
+    },
+    {
+     "name": "sun_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "sun_y"
+     }
+    },
+    {
+     "name": "export_wallpaper_engine",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "export_wallpaper_engine"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "config",
+     "type": "T2VN_CONFIG",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_SceneConfig"
+   },
+   "widgets_values": [
+    "晴·光塵 | clear",
+    "依預設",
+    -1,
+    0.9,
+    0.05,
+    false
+   ],
+   "title": "シーン設定（プリセット／ムード／風）"
+  },
+  {
+   "id": 11,
+   "type": "T2VN_SceneMaps",
+   "pos": [
+    1265,
+    1696
+   ],
+   "size": [
+    340,
+    136
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "background",
+     "type": "IMAGE",
+     "link": 6
+    },
+    {
+     "name": "guess_water",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "guess_water"
+     }
+    },
+    {
+     "name": "depth",
+     "type": "IMAGE",
+     "link": 7,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "maps",
+     "type": "IMAGE",
+     "links": [
+      11
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_SceneMaps"
+   },
+   "widgets_values": [
+    false
+   ],
+   "title": "シーンマップ"
+  },
+  {
+   "id": 12,
+   "type": "T2VN_SceneBuildWhole",
+   "pos": [
+    1695,
+    1332
+   ],
+   "size": [
+    340,
+    482
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 8
+    },
+    {
+     "name": "config",
+     "type": "T2VN_CONFIG",
+     "link": 9
+    },
+    {
+     "name": "name",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "name"
+     }
+    },
+    {
+     "name": "character_mask",
+     "type": "MASK",
+     "link": 10,
+     "shape": 7
+    },
+    {
+     "name": "maps",
+     "type": "IMAGE",
+     "link": 11,
+     "shape": 7
+    },
+    {
+     "name": "mask_grow",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "mask_grow"
+     },
+     "shape": 7
+    },
+    {
+     "name": "mask_feather",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "mask_feather"
+     },
+     "shape": 7
+    },
+    {
+     "name": "mask_max_cover",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "mask_max_cover"
+     },
+     "shape": 7
+    },
+    {
+     "name": "motion_mask",
+     "type": "MASK",
+     "link": 19,
+     "shape": 7
+    },
+    {
+     "name": "motion_blur",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "motion_blur"
+     },
+     "shape": 7
+    },
+    {
+     "name": "eyes_image",
+     "type": "IMAGE",
+     "link": 60,
+     "shape": 7
+    },
+    {
+     "name": "eye_mask",
+     "type": "MASK",
+     "link": 61,
+     "shape": 7
+    },
+    {
+     "name": "mouth_image",
+     "type": "IMAGE",
+     "link": 62,
+     "shape": 7
+    },
+    {
+     "name": "mouth_mask",
+     "type": "MASK",
+     "link": 63,
+     "shape": 7
+    },
+    {
+     "name": "motion_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "motion_strength"
+     },
+     "shape": 7
+    },
+    {
+     "name": "root_fix_percent",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "root_fix_percent"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "html_path",
+     "type": "STRING",
+     "links": [
+      12,
+      64,
+      65,
+      66,
+      67
+     ]
+    },
+    {
+     "name": "wallpaper_engine_dir",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_SceneBuildWhole"
+   },
+   "widgets_values": [
+    "scene_whole_manual",
+    8,
+    1.0,
+    0.95,
+    12,
+    1.0,
+    4.0
+   ],
+   "title": "シーン組み立て（一枚絵）"
+  },
+  {
+   "id": 13,
+   "type": "PreviewAny",
+   "pos": [
+    2095,
+    1332
+   ],
+   "size": [
+    420,
+    200
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "source",
+     "type": "*",
+     "link": 12
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "title": "HTML のパス"
+  },
+  {
+   "id": 14,
+   "type": "LoadImage",
+   "pos": [
+    40,
+    2048
+   ],
+   "size": [
+    358,
+    440
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "image"
+     }
+    },
+    {
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "link": null,
+     "widget": {
+      "name": "upload"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": null
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      14
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "title": "【髪】マスク（MaskEditor で塗る）"
+  },
+  {
+   "id": 15,
+   "type": "LoadImage",
+   "pos": [
+    40,
+    2578
+   ],
+   "size": [
+    340,
+    440
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "image"
+     }
+    },
+    {
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "link": null,
+     "widget": {
+      "name": "upload"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": null
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      16
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "title": "【服】マスク（既定でミュート）"
+  },
+  {
+   "id": 16,
+   "type": "LoadImage",
+   "pos": [
+    40,
+    3234
+   ],
+   "size": [
+    358,
+    440
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "image"
+     }
+    },
+    {
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "link": null,
+     "widget": {
+      "name": "upload"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": null
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      22,
+      41
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "title": "【目】マスク（MaskEditor で塗る）"
+  },
+  {
+   "id": 17,
+   "type": "LoadImage",
+   "pos": [
+    40,
+    3764
+   ],
+   "size": [
+    358,
+    440
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "image"
+     }
+    },
+    {
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "link": null,
+     "widget": {
+      "name": "upload"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": null
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      23,
+      42
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "title": "【口】マスク（MaskEditor で塗る）"
+  },
+  {
+   "id": 18,
+   "type": "T2VN_MotionMask",
+   "pos": [
+    935,
+    2048
+   ],
+   "size": [
+    415,
+    352
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "mode"
+     }
+    },
+    {
+     "name": "auto_mask",
+     "type": "MASK",
+     "link": 17,
+     "shape": 7
+    },
+    {
+     "name": "paint_mask",
+     "type": "MASK",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "skin_mask",
+     "type": "MASK",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "protect_mask",
+     "type": "MASK",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "extra_mask",
+     "type": "MASK",
+     "link": 18,
+     "shape": 7
+    },
+    {
+     "name": "person_mask",
+     "type": "MASK",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "min_area_percent",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "min_area_percent"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shrink",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "shrink"
+     },
+     "shape": 7
+    },
+    {
+     "name": "feather",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "feather"
+     },
+     "shape": 7
+    },
+    {
+     "name": "edge_band_percent",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "edge_band_percent"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "motion_mask",
+     "type": "MASK",
+     "links": [
+      19,
+      20
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_MotionMask"
+   },
+   "widgets_values": [
+    "只用自動",
+    0.0,
+    0,
+    0,
+    0.0
+   ],
+   "title": "揺れマスク＝髪＋服（手塗り・自動推定なし）"
+  },
+  {
+   "id": 19,
+   "type": "T2VN_MaskRefine",
+   "pos": [
+    458,
+    2048
+   ],
+   "size": [
+    417,
+    232
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 13
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 14
+    },
+    {
+     "name": "mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "mode"
+     }
+    },
+    {
+     "name": "tolerance",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "tolerance"
+     }
+    },
+    {
+     "name": "grow",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "grow"
+     }
+    },
+    {
+     "name": "smooth",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "smooth"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "mask",
+     "type": "MASK",
+     "links": [
+      17
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_MaskRefine"
+   },
+   "widgets_values": [
+    "顏色相近（擴張＋收緊）",
+    24.0,
+    24,
+    2
+   ],
+   "title": "髪：色による精密化（ざっくり塗るだけでOK）"
+  },
+  {
+   "id": 20,
+   "type": "T2VN_MaskRefine",
+   "pos": [
+    458,
+    2578
+   ],
+   "size": [
+    400,
+    232
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 15
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 16
+    },
+    {
+     "name": "mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "mode"
+     }
+    },
+    {
+     "name": "tolerance",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "tolerance"
+     }
+    },
+    {
+     "name": "grow",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "grow"
+     }
+    },
+    {
+     "name": "smooth",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "smooth"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "mask",
+     "type": "MASK",
+     "links": [
+      18
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_MaskRefine"
+   },
+   "widgets_values": [
+    "顏色相近（擴張＋收緊）",
+    24.0,
+    24,
+    2
+   ],
+   "title": "服：色による精密化（服と一緒にミュート）"
+  },
+  {
+   "id": 21,
+   "type": "MaskPreview",
+   "pos": [
+    1410,
+    2048
+   ],
+   "size": [
+    355,
+    400
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 20
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MaskPreview"
+   },
+   "title": "揺れマスクのプレビュー（白＝動く）"
+  },
+  {
+   "id": 22,
+   "type": "T2VN_FaceCrop",
+   "pos": [
+    458,
+    3234
+   ],
+   "size": [
+    340,
+    254
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 21
+    },
+    {
+     "name": "eye_mask",
+     "type": "MASK",
+     "link": 22
+    },
+    {
+     "name": "target",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "target"
+     }
+    },
+    {
+     "name": "padding",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "padding"
+     }
+    },
+    {
+     "name": "size",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "size"
+     }
+    },
+    {
+     "name": "mouth_mask",
+     "type": "MASK",
+     "link": 23,
+     "shape": 7
+    },
+    {
+     "name": "angle",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "angle"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "crop",
+     "type": "IMAGE",
+     "links": [
+      24
+     ]
+    },
+    {
+     "name": "crop_mask",
+     "type": "MASK",
+     "links": [
+      26,
+      39
+     ]
+    },
+    {
+     "name": "face_info",
+     "type": "T2VN_FACE",
+     "links": [
+      38
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_FaceCrop"
+   },
+   "widgets_values": [
+    "眼睛",
+    0.5,
+    512,
+    999.0
+   ],
+   "title": "顔を正立させて切り出し（目）"
+  },
+  {
+   "id": 23,
+   "type": "VAEEncode",
+   "pos": [
+    858,
+    3234
+   ],
+   "size": [
+    320,
+    104
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 24
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 25
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      27
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEEncode"
+   }
+  },
+  {
+   "id": 24,
+   "type": "GrowMask",
+   "pos": [
+    858,
+    3428
+   ],
+   "size": [
+    320,
+    146
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 26
+    },
+    {
+     "name": "expand",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "expand"
+     }
+    },
+    {
+     "name": "tapered_corners",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "tapered_corners"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      28
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "GrowMask"
+   },
+   "widgets_values": [
+    16,
+    true
+   ],
+   "title": "描き直し範囲を拡張"
+  },
+  {
+   "id": 25,
+   "type": "SetLatentNoiseMask",
+   "pos": [
+    1238,
+    3234
+   ],
+   "size": [
+    320,
+    104
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 27
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 28
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      33
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SetLatentNoiseMask"
+   }
+  },
+  {
+   "id": 26,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1238,
+    3428
+   ],
+   "size": [
+    420,
+    230
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 29
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      31
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "newest, masterpiece, best quality, 1girl, closed eyes, eyes closed, eyelashes"
+   ],
+   "title": "描き直しプロンプト（目）"
+  },
+  {
+   "id": 27,
+   "type": "KSampler",
+   "pos": [
+    1778,
+    3234
+   ],
+   "size": [
+    330,
+    372
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 30
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 31
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 32
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 33
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "steps",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "steps"
+     }
+    },
+    {
+     "name": "cfg",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "cfg"
+     }
+    },
+    {
+     "name": "sampler_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "sampler_name"
+     }
+    },
+    {
+     "name": "scheduler",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "scheduler"
+     }
+    },
+    {
+     "name": "denoise",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "denoise"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      34
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    0,
+    "randomize",
+    24,
+    4.0,
+    "er_sde",
+    "simple",
+    0.7
+   ],
+   "title": "描き直し（目）"
+  },
+  {
+   "id": 28,
+   "type": "VAEDecode",
+   "pos": [
+    2168,
+    3234
+   ],
+   "size": [
+    320,
+    104
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 34
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 35
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      37
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 29,
+   "type": "T2VN_FacePaste",
+   "pos": [
+    2548,
+    3234
+   ],
+   "size": [
+    340,
+    212
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "original",
+     "type": "IMAGE",
+     "link": 36
+    },
+    {
+     "name": "edited",
+     "type": "IMAGE",
+     "link": 37
+    },
+    {
+     "name": "face_info",
+     "type": "T2VN_FACE",
+     "link": 38
+    },
+    {
+     "name": "feather",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "feather"
+     }
+    },
+    {
+     "name": "grow",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "grow"
+     }
+    },
+    {
+     "name": "paste_mask",
+     "type": "MASK",
+     "link": 39,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      60
+     ]
+    },
+    {
+     "name": "blend_mask",
+     "type": "MASK",
+     "links": [
+      61
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_FacePaste"
+   },
+   "widgets_values": [
+    3.0,
+    2
+   ],
+   "title": "顔の貼り戻し（目）"
+  },
+  {
+   "id": 30,
+   "type": "T2VN_FaceCrop",
+   "pos": [
+    458,
+    3764
+   ],
+   "size": [
+    340,
+    254
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 40
+    },
+    {
+     "name": "eye_mask",
+     "type": "MASK",
+     "link": 41
+    },
+    {
+     "name": "target",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "target"
+     }
+    },
+    {
+     "name": "padding",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "padding"
+     }
+    },
+    {
+     "name": "size",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "size"
+     }
+    },
+    {
+     "name": "mouth_mask",
+     "type": "MASK",
+     "link": 42,
+     "shape": 7
+    },
+    {
+     "name": "angle",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "angle"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "crop",
+     "type": "IMAGE",
+     "links": [
+      43
+     ]
+    },
+    {
+     "name": "crop_mask",
+     "type": "MASK",
+     "links": [
+      45,
+      59
+     ]
+    },
+    {
+     "name": "face_info",
+     "type": "T2VN_FACE",
+     "links": [
+      58
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_FaceCrop"
+   },
+   "widgets_values": [
+    "嘴",
+    0.5,
+    512,
+    999.0
+   ],
+   "title": "顔を正立させて切り出し（口）"
+  },
+  {
+   "id": 31,
+   "type": "VAEEncode",
+   "pos": [
+    858,
+    3764
+   ],
+   "size": [
+    320,
+    104
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 43
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 44
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      46
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEEncode"
+   }
+  },
+  {
+   "id": 32,
+   "type": "GrowMask",
+   "pos": [
+    858,
+    3958
+   ],
+   "size": [
+    320,
+    146
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 45
+    },
+    {
+     "name": "expand",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "expand"
+     }
+    },
+    {
+     "name": "tapered_corners",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "tapered_corners"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      47
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "GrowMask"
+   },
+   "widgets_values": [
+    8,
+    true
+   ],
+   "title": "描き直し範囲を拡張"
+  },
+  {
+   "id": 33,
+   "type": "SetLatentNoiseMask",
+   "pos": [
+    1238,
+    3764
+   ],
+   "size": [
+    320,
+    104
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 46
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 47
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      53
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SetLatentNoiseMask"
+   }
+  },
+  {
+   "id": 34,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1238,
+    3958
+   ],
+   "size": [
+    420,
+    230
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 48
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      51
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "newest, masterpiece, best quality, 1girl, mouth slightly open, small parted lips, matte lips, flat shading, soft shadow, small mouth opening"
+   ],
+   "title": "描き直しプロンプト（口）"
+  },
+  {
+   "id": 35,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1238,
+    4278
+   ],
+   "size": [
+    480,
+    230
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 49
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      52
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "worst quality, bad quality, very displeasing, (extra arms:1.5), (extra legs:1.5), (extra digit:1.5), bad hands, jpeg, watermark, username, score_1, score_2, score_3, score_4, score_5, border, frame, text, logo, speech bubble, wide open mouth, big open mouth, shouting, teeth, tongue, saliva, wet lips, glossy lips, lip gloss, shiny, specular highlight, reflection, glare"
+   ],
+   "title": "ネガティブプロンプト（口：反射・歯・開きすぎを抑える）"
+  },
+  {
+   "id": 36,
+   "type": "KSampler",
+   "pos": [
+    1778,
+    3764
+   ],
+   "size": [
+    330,
+    372
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 50
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 51
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 52
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 53
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "steps",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "steps"
+     }
+    },
+    {
+     "name": "cfg",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "cfg"
+     }
+    },
+    {
+     "name": "sampler_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "sampler_name"
+     }
+    },
+    {
+     "name": "scheduler",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "scheduler"
+     }
+    },
+    {
+     "name": "denoise",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "denoise"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      54
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    0,
+    "randomize",
+    24,
+    4.0,
+    "er_sde",
+    "simple",
+    0.5
+   ],
+   "title": "描き直し（口）"
+  },
+  {
+   "id": 37,
+   "type": "VAEDecode",
+   "pos": [
+    2168,
+    3764
+   ],
+   "size": [
+    320,
+    104
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 54
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 55
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      57
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 38,
+   "type": "T2VN_FacePaste",
+   "pos": [
+    2548,
+    3764
+   ],
+   "size": [
+    340,
+    212
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "original",
+     "type": "IMAGE",
+     "link": 56
+    },
+    {
+     "name": "edited",
+     "type": "IMAGE",
+     "link": 57
+    },
+    {
+     "name": "face_info",
+     "type": "T2VN_FACE",
+     "link": 58
+    },
+    {
+     "name": "feather",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "feather"
+     }
+    },
+    {
+     "name": "grow",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "grow"
+     }
+    },
+    {
+     "name": "paste_mask",
+     "type": "MASK",
+     "link": 59,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      62
+     ]
+    },
+    {
+     "name": "blend_mask",
+     "type": "MASK",
+     "links": [
+      63
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_FacePaste"
+   },
+   "widgets_values": [
+    3.0,
+    2
+   ],
+   "title": "顔の貼り戻し（口）"
+  },
+  {
+   "id": 39,
+   "type": "T2VN_SceneRender",
+   "pos": [
+    40,
+    5558
+   ],
+   "size": [
+    434,
+    274
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "html_path",
+     "type": "STRING",
+     "link": 64
+    },
+    {
+     "name": "format",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "format"
+     }
+    },
+    {
+     "name": "seconds",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "seconds"
+     }
+    },
+    {
+     "name": "fps",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "fps"
+     }
+    },
+    {
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "browser_path",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "browser_path"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "output_path",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_SceneRender"
+   },
+   "widgets_values": [
+    "mp4",
+    12.0,
+    30,
+    1920,
+    1080,
+    ""
+   ],
+   "title": "MP4 動画を出力・シームレスループ（ミュート）"
+  },
+  {
+   "id": 40,
+   "type": "T2VN_SceneRender",
+   "pos": [
+    534,
+    5558
+   ],
+   "size": [
+    449,
+    274
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "html_path",
+     "type": "STRING",
+     "link": 65
+    },
+    {
+     "name": "format",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "format"
+     }
+    },
+    {
+     "name": "seconds",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "seconds"
+     }
+    },
+    {
+     "name": "fps",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "fps"
+     }
+    },
+    {
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "browser_path",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "browser_path"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "output_path",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_SceneRender"
+   },
+   "widgets_values": [
+    "gif",
+    12.0,
+    30,
+    1920,
+    1080,
+    ""
+   ],
+   "title": "GIF アニメを出力・シームレスループ（ミュート）"
+  },
+  {
+   "id": 41,
+   "type": "T2VN_SceneRender",
+   "pos": [
+    1043,
+    5558
+   ],
+   "size": [
+    340,
+    274
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "html_path",
+     "type": "STRING",
+     "link": 66
+    },
+    {
+     "name": "format",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "format"
+     }
+    },
+    {
+     "name": "seconds",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "seconds"
+     }
+    },
+    {
+     "name": "fps",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "fps"
+     }
+    },
+    {
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "browser_path",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "browser_path"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "output_path",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_SceneRender"
+   },
+   "widgets_values": [
+    "still",
+    12.0,
+    30,
+    1920,
+    1080,
+    ""
+   ],
+   "title": "静止画 PNG を出力（ミュート）"
+  },
+  {
+   "id": 42,
+   "type": "T2VN_SceneExportWE",
+   "pos": [
+    1443,
+    5558
+   ],
+   "size": [
+    469,
+    168
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "html_path",
+     "type": "STRING",
+     "link": 67
+    },
+    {
+     "name": "title",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "title"
+     }
+    },
+    {
+     "name": "preview",
+     "type": "IMAGE",
+     "link": 68,
+     "shape": 7
+    },
+    {
+     "name": "projects_dir",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "projects_dir"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "wallpaper_engine_dir",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_SceneExportWE"
+   },
+   "widgets_values": [
+    "一枚絵 動くシーン（手動マスク）",
+    ""
+   ],
+   "title": "Wallpaper Engine プロジェクトを出力（ミュート）"
+  },
+  {
+   "id": 43,
+   "type": "Note",
+   "pos": [
+    40,
+    86
+   ],
+   "size": [
+    560,
+    1030
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "Note"
+   },
+   "widgets_values": [
+    "【一枚絵・手動マスク】既存の画像を入力し、髪・目・口・服の 4 つのマスクを自分で塗ります。\n1. 画像を ComfyUI/input にコピーし、「完成画像」と 4 つのマスク用 LoadImage のすべてで同じ画像を選びます。\n2. 各マスクノードを右クリック → Open in MaskEditor でその部位をブラシで塗り、Save を押します（画像欄が clipspace/…painted-masked… に変わります）。形は自由で、横たわったポーズや横向きでも使えます。\n   髪：風でなびかせたい毛先。目・口：まばたきと口の開閉の位置。服：スカートの裾やリボンなど（既定でミュート。使うときは Ctrl+M で解除）。\n   髪と服は「ざっくり」塗るだけで構いません。後ろの「色による精密化」ノードが塗った部分の主な色を取り、近くの似た色のピクセルを選びます（魔法の杖のような動作）。背景に漏れるときは tolerance を下げ、足りないときは上げます。正確に塗った場合は mode を「縮小のみ」にします。\n3. 揺れる範囲は、塗った髪（＋服）だけを使い、自動推定は一切しません。目と口のマスクから顔の角度を計算し、顔を正立させて描き直し、貼り戻します。\n• まばたきは目だけ、口を開けるには口も塗ります。顔の角度は目と口の両方が必要です（片方だけなら 0° とみなします）。\n• 人物マスクと深度は自動のままです（Manga-Screentone）。一枚絵からキャラクターレイヤーを分離するためです。\n• シーン組み立ての motion_strength（揺れの強さ）と root_fix_percent（体に近い毛の根元を動かさない範囲）で揺れ方を調整できます。\n• 描き直しには最下部の Anima ローダーを使います。プロンプトは変更できます。目は denoise 0.7・拡張 16 px、口は denoise 0.5・拡張 8 px で、反射・歯・開きすぎを抑える専用のネガティブプロンプトがあります。口がまだ大きいときは denoise を 0.4 に下げるか、口マスクを小さく塗ってください。\n• 既定では HTML のみ出力します。MP4・GIF・静止画 PNG・Wallpaper Engine は最下部にあり、すべて既定でミュート。Wallpaper Engine へは projects\\myprojects のパスを入力し、「壁紙を作成」にはドラッグしないでください。\n\n【必要なファイル】\n• diffusion_models/anima-preview.safetensors（Anima。ノードで手持ちの Anima チェックポイントを選んでください）\n• text_encoders/qwen_3_06b_base.safetensors（type: lumina2）\n• vae/qwen_image_vae.safetensors\n• Manga-Screentone：https://github.com/yamasoo/ComfyUI-Manga-Screentone"
+   ],
+   "title": "説明"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   4,
+   0,
+   "MODEL"
+  ],
+  [
+   2,
+   2,
+   0,
+   5,
+   0,
+   "CLIP"
+  ],
+  [
+   3,
+   6,
+   0,
+   7,
+   0,
+   "IMAGE"
+  ],
+  [
+   4,
+   6,
+   0,
+   8,
+   0,
+   "IMAGE"
+  ],
+  [
+   5,
+   8,
+   0,
+   9,
+   0,
+   "MASK"
+  ],
+  [
+   6,
+   6,
+   0,
+   11,
+   0,
+   "IMAGE"
+  ],
+  [
+   7,
+   9,
+   0,
+   11,
+   2,
+   "IMAGE"
+  ],
+  [
+   8,
+   6,
+   0,
+   12,
+   0,
+   "IMAGE"
+  ],
+  [
+   9,
+   10,
+   0,
+   12,
+   1,
+   "T2VN_CONFIG"
+  ],
+  [
+   10,
+   7,
+   0,
+   12,
+   3,
+   "MASK"
+  ],
+  [
+   11,
+   11,
+   0,
+   12,
+   4,
+   "IMAGE"
+  ],
+  [
+   12,
+   12,
+   0,
+   13,
+   0,
+   "STRING"
+  ],
+  [
+   13,
+   6,
+   0,
+   19,
+   0,
+   "IMAGE"
+  ],
+  [
+   14,
+   14,
+   1,
+   19,
+   1,
+   "MASK"
+  ],
+  [
+   15,
+   6,
+   0,
+   20,
+   0,
+   "IMAGE"
+  ],
+  [
+   16,
+   15,
+   1,
+   20,
+   1,
+   "MASK"
+  ],
+  [
+   17,
+   19,
+   0,
+   18,
+   1,
+   "MASK"
+  ],
+  [
+   18,
+   20,
+   0,
+   18,
+   5,
+   "MASK"
+  ],
+  [
+   19,
+   18,
+   0,
+   12,
+   8,
+   "MASK"
+  ],
+  [
+   20,
+   18,
+   0,
+   21,
+   0,
+   "MASK"
+  ],
+  [
+   21,
+   6,
+   0,
+   22,
+   0,
+   "IMAGE"
+  ],
+  [
+   22,
+   16,
+   1,
+   22,
+   1,
+   "MASK"
+  ],
+  [
+   23,
+   17,
+   1,
+   22,
+   5,
+   "MASK"
+  ],
+  [
+   24,
+   22,
+   0,
+   23,
+   0,
+   "IMAGE"
+  ],
+  [
+   25,
+   3,
+   0,
+   23,
+   1,
+   "VAE"
+  ],
+  [
+   26,
+   22,
+   1,
+   24,
+   0,
+   "MASK"
+  ],
+  [
+   27,
+   23,
+   0,
+   25,
+   0,
+   "LATENT"
+  ],
+  [
+   28,
+   24,
+   0,
+   25,
+   1,
+   "MASK"
+  ],
+  [
+   29,
+   2,
+   0,
+   26,
+   0,
+   "CLIP"
+  ],
+  [
+   30,
+   4,
+   0,
+   27,
+   0,
+   "MODEL"
+  ],
+  [
+   31,
+   26,
+   0,
+   27,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   32,
+   5,
+   0,
+   27,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   33,
+   25,
+   0,
+   27,
+   3,
+   "LATENT"
+  ],
+  [
+   34,
+   27,
+   0,
+   28,
+   0,
+   "LATENT"
+  ],
+  [
+   35,
+   3,
+   0,
+   28,
+   1,
+   "VAE"
+  ],
+  [
+   36,
+   6,
+   0,
+   29,
+   0,
+   "IMAGE"
+  ],
+  [
+   37,
+   28,
+   0,
+   29,
+   1,
+   "IMAGE"
+  ],
+  [
+   38,
+   22,
+   2,
+   29,
+   2,
+   "T2VN_FACE"
+  ],
+  [
+   39,
+   22,
+   1,
+   29,
+   5,
+   "MASK"
+  ],
+  [
+   40,
+   6,
+   0,
+   30,
+   0,
+   "IMAGE"
+  ],
+  [
+   41,
+   16,
+   1,
+   30,
+   1,
+   "MASK"
+  ],
+  [
+   42,
+   17,
+   1,
+   30,
+   5,
+   "MASK"
+  ],
+  [
+   43,
+   30,
+   0,
+   31,
+   0,
+   "IMAGE"
+  ],
+  [
+   44,
+   3,
+   0,
+   31,
+   1,
+   "VAE"
+  ],
+  [
+   45,
+   30,
+   1,
+   32,
+   0,
+   "MASK"
+  ],
+  [
+   46,
+   31,
+   0,
+   33,
+   0,
+   "LATENT"
+  ],
+  [
+   47,
+   32,
+   0,
+   33,
+   1,
+   "MASK"
+  ],
+  [
+   48,
+   2,
+   0,
+   34,
+   0,
+   "CLIP"
+  ],
+  [
+   49,
+   2,
+   0,
+   35,
+   0,
+   "CLIP"
+  ],
+  [
+   50,
+   4,
+   0,
+   36,
+   0,
+   "MODEL"
+  ],
+  [
+   51,
+   34,
+   0,
+   36,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   52,
+   35,
+   0,
+   36,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   53,
+   33,
+   0,
+   36,
+   3,
+   "LATENT"
+  ],
+  [
+   54,
+   36,
+   0,
+   37,
+   0,
+   "LATENT"
+  ],
+  [
+   55,
+   3,
+   0,
+   37,
+   1,
+   "VAE"
+  ],
+  [
+   56,
+   6,
+   0,
+   38,
+   0,
+   "IMAGE"
+  ],
+  [
+   57,
+   37,
+   0,
+   38,
+   1,
+   "IMAGE"
+  ],
+  [
+   58,
+   30,
+   2,
+   38,
+   2,
+   "T2VN_FACE"
+  ],
+  [
+   59,
+   30,
+   1,
+   38,
+   5,
+   "MASK"
+  ],
+  [
+   60,
+   29,
+   0,
+   12,
+   10,
+   "IMAGE"
+  ],
+  [
+   61,
+   29,
+   1,
+   12,
+   11,
+   "MASK"
+  ],
+  [
+   62,
+   38,
+   0,
+   12,
+   12,
+   "IMAGE"
+  ],
+  [
+   63,
+   38,
+   1,
+   12,
+   13,
+   "MASK"
+  ],
+  [
+   64,
+   12,
+   0,
+   39,
+   0,
+   "STRING"
+  ],
+  [
+   65,
+   12,
+   0,
+   40,
+   0,
+   "STRING"
+  ],
+  [
+   66,
+   12,
+   0,
+   41,
+   0,
+   "STRING"
+  ],
+  [
+   67,
+   12,
+   0,
+   42,
+   0,
+   "STRING"
+  ],
+  [
+   68,
+   6,
+   0,
+   42,
+   2,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "説明",
+   "bounding": [
+    0,
+    0,
+    640,
+    1156
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "1 完成画像 → 人物マスク／深度（自動）→ シーン組み立て",
+   "bounding": [
+    0,
+    1246,
+    2555,
+    626
+   ],
+   "color": "#a1309b",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "2 髪／服を手塗り → 色による精密化 → 揺れマスク",
+   "bounding": [
+    0,
+    1962,
+    1805,
+    1096
+   ],
+   "color": "#88A",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "3 目／口を手塗り → 目と口の描き直し",
+   "bounding": [
+    0,
+    3148,
+    2928,
+    1400
+   ],
+   "color": "#6a8f4e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "4 描き直し用モデル",
+   "bounding": [
+    0,
+    4638,
+    880,
+    744
+   ],
+   "color": "#b58b2a",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 6,
+   "title": "その他の出力（すべて既定でミュート。使うときは選択して Ctrl+M で解除）",
+   "bounding": [
+    0,
+    5472,
+    1952,
+    400
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "title": "public_whole_image_manual"
+ },
+ "version": 0.4
+}
