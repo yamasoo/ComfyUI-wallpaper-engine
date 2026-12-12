@@ -26,6 +26,9 @@ Every workflow ships in three languages: no suffix = English, `_zh-TW` = 繁體�
 | `public_sprite_scene_auto` | Generates a transparent full-body **sprite** (also saved as an RGBA PNG, ready for visual novels) and a **background**, then composes them into an animated scene. Fully automatic. |
 | `public_whole_image_auto` | Generates **one picture** (character + scene) → person mask + depth → animated scene. Fully automatic; the character layer only breathes and sways slightly. |
 | `public_whole_image_manual` | Starts from **an existing picture** and four **hand-painted masks** (hair, eyes, mouth, clothes; clothes muted by default) → hair / clothes sway, blinking and talking. |
+| `public_single_scene_faces` | Starts from **an existing picture**: person mask + depth are **automatic**; you only brush the **eyes and mouth** (slanted or irregular is fine, no rotating) and closed-eye / open-mouth layers are repainted → single-image animated scene. |
+| `public_region_diff` | Brush any small area on a picture → **repaint only that area** → diff image (whole picture) + RGBA layer. For expression diffs and small object swaps. |
+| `public_subject_cutout` | Cuts the **subject / weapon / foe** into transparent RGBA cutouts and fills the background. For action scenes where the background stays still and the subject moves alone. |
 
 All extra outputs (MP4, GIF, single PNG, Wallpaper Engine project) are in the last group and **muted by default** — select the node and press `Ctrl+M` to enable it. Only the HTML is produced by default.
 
@@ -44,11 +47,20 @@ All extra outputs (MP4, GIF, single PNG, Wallpaper Engine project) are in the la
 | Scene Maps | Depth / water / sky maps from a background (connect a depth image for good results). |
 | Scene Build (Whole Image) | One picture (character + scene). Optional person mask → character layer; motion mask → only hair / clothes sway; eye / mouth layers → blink / talk. `motion_strength` and `root_fix_percent` tune the sway. |
 | Scene Build (Background + Character) | A separate transparent character on a background. |
+| Region Crop | Takes the bounding square of a mask of any shape (enlarged 2.6× to keep the surroundings) for the model to repaint; outputs crop, crop mask and restore info. No rotating needed. |
+| Region Paste | Pastes the repainted result back by the mask (feathered edge); `only_changes` keeps only pixels that really changed. Outputs the full image + region mask. |
+| Subject Cutout | Cuts RGBA cutouts from subject / weapon / foe masks and fills the background with OpenCV inpaint; the point where weapon meets subject is output as the pivot. Needs `opencv-python-headless`. |
 | Scene Render | HTML → mp4 / webm / gif / webp / apng / frames / still (seamless loop). Needs `playwright` + `ffmpeg`. |
 | Export Wallpaper Engine Project | HTML → a Wallpaper Engine web-wallpaper folder; optionally copies it straight into `projects\myprojects`. |
 | Motion Mask Cleanup | Combine / shrink / clean motion masks (subtract skin, drop small islands, edge band). |
 | Mask Color Refine | Rough brush mask → precise mask by color similarity. |
 | Face Crop (Upright) / Face Paste | Rotate the face upright (eye → mouth direction), repaint on the crop, paste it back. |
+
+### Region repaint and subject cutout (`public_single_scene_faces`, `public_region_diff`, `public_subject_cutout`)
+
+1. Copy the picture to `ComfyUI/input` and pick the same picture in every `LoadImage`.
+2. Right-click a mask node → **Open in MaskEditor**, paint the spot and press **Save**. Paint only the small area to change (the eyes / mouth themselves, not the whole face).
+3. If the mouth opens too wide, lower the denoise (0.4) or paint a smaller area. The weapon / foe masks are muted by default: un-mute them with `Ctrl+M` (and their save nodes).
 
 ## Installation
 

@@ -1,0 +1,1229 @@
+{
+ "id": "9e824041-eb85-4c6f-8ee1-f93b65c751c4",
+ "revision": 0,
+ "last_node_id": 19,
+ "last_link_id": 23,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "UNETLoader",
+   "pos": [
+    40,
+    3438
+   ],
+   "size": [
+    320,
+    146
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "unet_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "unet_name"
+     }
+    },
+    {
+     "name": "weight_dtype",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "weight_dtype"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "anima-preview.safetensors",
+    "default"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "CLIPLoader",
+   "pos": [
+    40,
+    3674
+   ],
+   "size": [
+    320,
+    178
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "clip_name"
+     }
+    },
+    {
+     "name": "type",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "type"
+     }
+    },
+    {
+     "name": "device",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "device"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      2,
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader"
+   },
+   "widgets_values": [
+    "qwen_3_06b_base.safetensors",
+    "lumina2",
+    "default"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "VAELoader",
+   "pos": [
+    40,
+    3942
+   ],
+   "size": [
+    320,
+    114
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "vae_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "vae_name"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      6,
+      15
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "qwen_image_vae.safetensors"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "ModelSamplingAuraFlow",
+   "pos": [
+    420,
+    3438
+   ],
+   "size": [
+    320,
+    114
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 1
+    },
+    {
+     "name": "shift",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shift"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ModelSamplingAuraFlow"
+   },
+   "widgets_values": [
+    5
+   ]
+  },
+  {
+   "id": 5,
+   "type": "CLIPTextEncode",
+   "pos": [
+    420,
+    3642
+   ],
+   "size": [
+    420,
+    230
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 2
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      12
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "worst quality, bad quality, very displeasing, (extra arms:1.5), (extra legs:1.5), (extra digit:1.5), bad hands, jpeg, watermark, username, score_1, score_2, score_3, score_4, score_5, border, frame, text, logo, speech bubble"
+   ],
+   "title": "Negative prompt (for repainting)"
+  },
+  {
+   "id": 6,
+   "type": "LoadImage",
+   "pos": [
+    40,
+    996
+   ],
+   "size": [
+    340,
+    440
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "image"
+     }
+    },
+    {
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "link": null,
+     "widget": {
+      "name": "upload"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      3,
+      16
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "title": "Original image"
+  },
+  {
+   "id": 7,
+   "type": "LoadImage",
+   "pos": [
+    40,
+    1526
+   ],
+   "size": [
+    423,
+    440
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "image"
+     }
+    },
+    {
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "link": null,
+     "widget": {
+      "name": "upload"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": null
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      4
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "title": "[Diff area] mask (paint in MaskEditor)"
+  },
+  {
+   "id": 8,
+   "type": "T2VN_RegionCrop",
+   "pos": [
+    40,
+    2182
+   ],
+   "size": [
+    340,
+    254
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 3
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 4
+    },
+    {
+     "name": "padding_scale",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "padding_scale"
+     }
+    },
+    {
+     "name": "size",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "size"
+     }
+    },
+    {
+     "name": "min_side",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "min_side"
+     },
+     "shape": 7
+    },
+    {
+     "name": "feather",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "feather"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "crop",
+     "type": "IMAGE",
+     "links": [
+      5
+     ]
+    },
+    {
+     "name": "crop_mask",
+     "type": "MASK",
+     "links": [
+      8
+     ]
+    },
+    {
+     "name": "region_info",
+     "type": "T2VN_REGION",
+     "links": [
+      18
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_RegionCrop"
+   },
+   "widgets_values": [
+    2.6,
+    1024,
+    256,
+    0.06
+   ],
+   "title": "Region crop (diff area)"
+  },
+  {
+   "id": 9,
+   "type": "VAEEncode",
+   "pos": [
+    440,
+    2182
+   ],
+   "size": [
+    320,
+    104
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 5
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 6
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEEncode"
+   }
+  },
+  {
+   "id": 10,
+   "type": "SetLatentNoiseMask",
+   "pos": [
+    820,
+    2182
+   ],
+   "size": [
+    320,
+    104
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 7
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 8
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      13
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SetLatentNoiseMask"
+   }
+  },
+  {
+   "id": 11,
+   "type": "CLIPTextEncode",
+   "pos": [
+    820,
+    2376
+   ],
+   "size": [
+    420,
+    230
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 9
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      11
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "newest, masterpiece, best quality, 1girl, smile, gentle smile"
+   ],
+   "title": "Repaint prompt (diff area)"
+  },
+  {
+   "id": 12,
+   "type": "KSampler",
+   "pos": [
+    1300,
+    2182
+   ],
+   "size": [
+    330,
+    372
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 10
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 11
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 12
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 13
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "steps",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "steps"
+     }
+    },
+    {
+     "name": "cfg",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "cfg"
+     }
+    },
+    {
+     "name": "sampler_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "sampler_name"
+     }
+    },
+    {
+     "name": "scheduler",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "scheduler"
+     }
+    },
+    {
+     "name": "denoise",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "denoise"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      14
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    0,
+    "randomize",
+    24,
+    4.0,
+    "er_sde",
+    "simple",
+    0.6
+   ],
+   "title": "Repaint (diff area)"
+  },
+  {
+   "id": 13,
+   "type": "VAEDecode",
+   "pos": [
+    1690,
+    2182
+   ],
+   "size": [
+    320,
+    104
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 14
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 15
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      17
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 14,
+   "type": "T2VN_RegionPaste",
+   "pos": [
+    2070,
+    2182
+   ],
+   "size": [
+    340,
+    190
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "original",
+     "type": "IMAGE",
+     "link": 16
+    },
+    {
+     "name": "edited",
+     "type": "IMAGE",
+     "link": 17
+    },
+    {
+     "name": "region_info",
+     "type": "T2VN_REGION",
+     "link": 18
+    },
+    {
+     "name": "only_changes",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "only_changes"
+     }
+    },
+    {
+     "name": "change_threshold",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "change_threshold"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      19,
+      21
+     ]
+    },
+    {
+     "name": "blend_mask",
+     "type": "MASK",
+     "links": [
+      20
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_RegionPaste"
+   },
+   "widgets_values": [
+    false,
+    0.1
+   ],
+   "title": "Region paste (diff area)"
+  },
+  {
+   "id": 15,
+   "type": "SaveImage",
+   "pos": [
+    2470,
+    2182
+   ],
+   "size": [
+    474,
+    400
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 19
+    },
+    {
+     "name": "filename_prefix",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "filename_prefix"
+     }
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "scene/region/%date:yyyy-MM-dd%/diff"
+   ],
+   "title": "Save (diff image: only the area is replaced)"
+  },
+  {
+   "id": 16,
+   "type": "InvertMask",
+   "pos": [
+    40,
+    2822
+   ],
+   "size": [
+    397,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 20
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      22
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "InvertMask"
+   },
+   "title": "Invert area mask (for transparency)"
+  },
+  {
+   "id": 17,
+   "type": "JoinImageWithAlpha",
+   "pos": [
+    497,
+    2822
+   ],
+   "size": [
+    372,
+    104
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 21
+    },
+    {
+     "name": "alpha",
+     "type": "MASK",
+     "link": 22
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      23
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "JoinImageWithAlpha"
+   },
+   "title": "Compose transparent layer (RGBA)"
+  },
+  {
+   "id": 18,
+   "type": "SaveImage",
+   "pos": [
+    929,
+    2822
+   ],
+   "size": [
+    480,
+    400
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 23
+    },
+    {
+     "name": "filename_prefix",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "filename_prefix"
+     }
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "scene/region/%date:yyyy-MM-dd%/layer"
+   ],
+   "title": "Save (RGBA layer: transparent outside the area)"
+  },
+  {
+   "id": 19,
+   "type": "Note",
+   "pos": [
+    40,
+    86
+   ],
+   "size": [
+    560,
+    694
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "Note"
+   },
+   "widgets_values": [
+    "[Local repaint → diff image] Brush the \"area to change\" on the picture and repaint only that area; every other pixel stays exactly the same. Use it for expression diffs, small held items, clothing damage and similar in AVG / visual novels.\n1. Copy the picture to ComfyUI/input and pick the same picture in both the \"Original image\" and \"Diff area\" LoadImage nodes.\n2. Right-click the diff-area node → Open in MaskEditor, paint the area to change (slanted or irregular is fine; paint only that small area — for expressions just the eyes or the mouth, not the whole face) and press Save.\n3. Edit the \"Repaint prompt\" (e.g. closed eyes, smile, blush, angry). Denoise 0.4–0.65: too low shows nothing, too high repaints the whole block.\n• Two outputs: the diff image (the whole picture, only the area replaced) and an RGBA layer (transparent outside the area). To keep only the pixels that really changed, turn on only_changes on \"Region paste\".\n• The smaller the area, the better; areas above roughly 10% of the picture usually come out badly.\n\n[Required files]\n• diffusion_models/anima-preview.safetensors (Anima — pick your own Anima checkpoint in the node)\n• text_encoders/qwen_3_06b_base.safetensors (type: lumina2)\n• vae/qwen_image_vae.safetensors\n"
+   ],
+   "title": "Notes"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   4,
+   0,
+   "MODEL"
+  ],
+  [
+   2,
+   2,
+   0,
+   5,
+   0,
+   "CLIP"
+  ],
+  [
+   3,
+   6,
+   0,
+   8,
+   0,
+   "IMAGE"
+  ],
+  [
+   4,
+   7,
+   1,
+   8,
+   1,
+   "MASK"
+  ],
+  [
+   5,
+   8,
+   0,
+   9,
+   0,
+   "IMAGE"
+  ],
+  [
+   6,
+   3,
+   0,
+   9,
+   1,
+   "VAE"
+  ],
+  [
+   7,
+   9,
+   0,
+   10,
+   0,
+   "LATENT"
+  ],
+  [
+   8,
+   8,
+   1,
+   10,
+   1,
+   "MASK"
+  ],
+  [
+   9,
+   2,
+   0,
+   11,
+   0,
+   "CLIP"
+  ],
+  [
+   10,
+   4,
+   0,
+   12,
+   0,
+   "MODEL"
+  ],
+  [
+   11,
+   11,
+   0,
+   12,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   12,
+   5,
+   0,
+   12,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   13,
+   10,
+   0,
+   12,
+   3,
+   "LATENT"
+  ],
+  [
+   14,
+   12,
+   0,
+   13,
+   0,
+   "LATENT"
+  ],
+  [
+   15,
+   3,
+   0,
+   13,
+   1,
+   "VAE"
+  ],
+  [
+   16,
+   6,
+   0,
+   14,
+   0,
+   "IMAGE"
+  ],
+  [
+   17,
+   13,
+   0,
+   14,
+   1,
+   "IMAGE"
+  ],
+  [
+   18,
+   8,
+   2,
+   14,
+   2,
+   "T2VN_REGION"
+  ],
+  [
+   19,
+   14,
+   0,
+   15,
+   0,
+   "IMAGE"
+  ],
+  [
+   20,
+   14,
+   1,
+   16,
+   0,
+   "MASK"
+  ],
+  [
+   21,
+   14,
+   0,
+   17,
+   0,
+   "IMAGE"
+  ],
+  [
+   22,
+   16,
+   0,
+   17,
+   1,
+   "MASK"
+  ],
+  [
+   23,
+   17,
+   0,
+   18,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "Notes",
+   "bounding": [
+    0,
+    0,
+    640,
+    820
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "1 Picture + the area to repaint (paint in MaskEditor)",
+   "bounding": [
+    0,
+    910,
+    503,
+    1096
+   ],
+   "color": "#a1309b",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "2 Local repaint → diff image",
+   "bounding": [
+    0,
+    2096,
+    2984,
+    550
+   ],
+   "color": "#88A",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "3 Transparent layer (RGBA)",
+   "bounding": [
+    0,
+    2736,
+    1449,
+    526
+   ],
+   "color": "#6a8f4e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "4 Model for repainting",
+   "bounding": [
+    0,
+    3352,
+    880,
+    744
+   ],
+   "color": "#b58b2a",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "title": "public_region_diff"
+ },
+ "version": 0.4
+}

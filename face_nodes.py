@@ -212,3 +212,107 @@ def face_paste(original, edited, info, paste_mask=None, feather=3.0, grow=2):
     alpha = np.clip(alpha, 0, 1)
     res = img[..., :3] * (1 - alpha[..., None]) + back * alpha[..., None]
     return np.clip(res, 0, 1), alpha
+
+
+# ───────────── 任意形狀區域重繪（不轉正，用外接正方形）：給 AVG 差分、單圖眼口用 ─────────────
+def _flat_rgb(image):
+    a = _img(image)
+    return np.clip(a[..., :3], 0, 1).astype(np.float32)
+
+
+def region_crop(image, mask, pad_scale=2.6, out_size=1024, min_side=256, feather=0.06):
+    """把遮罩區域的外接正方形（放大 pad_scale 倍，給模型看周圍）裁出來縮成 out_size。
+
+    回傳 (crop[H,W,3], crop_mask[H,W]（區域，邊緣羽化，給 SetLatentNoiseMask）, info)。超出畫面的地方補灰色。"""
+    import cv2
+
+    rgb = _flat_rgb(image)
+    h, w = rgb.shape[:2]
+    m = _m(mask)
+    if m.shape != (h, w):
+        m = cv2.resize(m, (w, h), interpolation=cv2.INTER_LINEAR)
+    hard = (m > 0.5).astype(np.uint8)
+    ys, xs = np.nonzero(hard)
+    if len(xs) == 0:
+        raise ValueError("區域遮罩是空的（白色＝要重繪的地方）。確認 LoadImage 已在 MaskEditor 塗過並按 Save，筆刷不透明度 100%。")
+    left, right, top, bottom = int(xs.min()), int(xs.max()) + 1, int(ys.min()), int(ys.max()) + 1
+    side = max(int(min_side), int(round(max(right - left, bottom - top) * float(pad_scale))))
+    x0, y0 = (left + right) // 2 - side // 2, (top + bottom) // 2 - side // 2
+    canvas = np.full((side, side, 3), 0.5, np.float32)
+    sx0, sy0, sx1, sy1 = max(0, x0), max(0, y0), min(w, x0 + side), min(h, y0 + side)
+    canvas[sy0 - y0:sy1 - y0, sx0 - x0:sx1 - x0] = rgb[sy0:sy1, sx0:sx1]
+    soft_full = cv2.dilate(hard, np.ones((3, 3), np.uint8)).astype(np.float32)
+    sigma = max(1.0, min(right - left, bottom - top) * float(feather))
+    soft_full = np.clip(cv2.GaussianBlur(soft_full, (0, 0), sigma), 0, 1)
+    cmask = np.zeros((side, side), np.float32)
+    cmask[sy0 - y0:sy1 - y0, sx0 - x0:sx1 - x0] = soft_full[sy0:sy1, sx0:sx1]
+    out = cv2.resize(canvas, (int(out_size), int(out_size)), interpolation=cv2.INTER_AREA if side > out_size else cv2.INTER_CUBIC)
+    mout = cv2.resize(cmask, (int(out_size), int(out_size)), interpolation=cv2.INTER_LINEAR)
+    info = {"x0": x0, "y0": y0, "side": side, "w": w, "h": h, "soft": soft_full, "box": (left, top, right, bottom)}
+    return np.clip(out, 0, 1), mout, info
+
+
+def region_paste(original, painted, info, only_changes=False, threshold=0.1, grow=3):
+    """把重繪好的小圖貼回原圖的區域。回傳 (image 全圖，只有區域內被換掉＝差分圖, blend_mask 全圖尺寸)。
+
+    only_changes：只留下和原圖差很多的地方（閉眼時眼睛以外的膚色、陰影不跟著變，避免臉在閃）。"""
+    import cv2
+
+    rgb = _flat_rgb(original)
+    h, w, side, x0, y0 = info["h"], info["w"], info["side"], info["x0"], info["y0"]
+    if rgb.shape[:2] != (h, w):
+        raise ValueError("原圖尺寸和裁切時不一致（%dx%d ≠ %dx%d）" % (rgb.shape[1], rgb.shape[0], w, h))
+    patch_small = _flat_rgb(painted)
+    patch = cv2.resize(patch_small, (side, side), interpolation=cv2.INTER_AREA if patch_small.shape[0] > side else cv2.INTER_CUBIC)
+    full = np.zeros_like(rgb)
+    sx0, sy0, sx1, sy1 = max(0, x0), max(0, y0), min(w, x0 + side), min(h, y0 + side)
+    full[sy0:sy1, sx0:sx1] = patch[sy0 - y0:sy1 - y0, sx0 - x0:sx1 - x0]
+    alpha = info["soft"].copy()
+    if only_changes:
+        diff = np.abs(full - rgb).max(axis=2) * (alpha > 0.05)
+        core = (diff > float(threshold)).astype(np.uint8)
+        core = cv2.dilate(cv2.erode(core, np.ones((3, 3), np.uint8)), np.ones((3, 3), np.uint8))
+        if core.any():
+            k = max(3, int(round(w / 90))) | 1
+            area = cv2.GaussianBlur(cv2.dilate(core, np.ones((k, k), np.uint8)).astype(np.float32), (0, 0), k / 4.0)
+            narrowed = alpha * np.clip(area, 0, 1)
+            if narrowed.max() > 0.05:                  # 一點明顯變化都沒有就照舊用整個區域，不交出空遮罩
+                alpha = narrowed
+    out = rgb * (1 - alpha[..., None]) + full * alpha[..., None]
+    return np.clip(out, 0, 1), np.clip(alpha, 0, 1)
+
+
+def subject_cutout(image, main, weapon=None, foe=None, inpaint_grow=0.0066):
+    """動作戲用：把主體、武器、對手各切成去背圖（RGBA），原本的位置補成背景。
+
+    武器會從主體裡扣掉（武器是獨立一層）；回傳 (plate[H,W,3], main[H,W,4], weapon[H,W,4]|透明, foe[H,W,4]|透明, pivot 文字「x,y」＝握把位置 0..1)。"""
+    import cv2
+
+    rgb = _flat_rgb(image)
+    h, w = rgb.shape[:2]
+    fit = lambda x: None if x is None else (cv2.resize(_m(x), (w, h), interpolation=cv2.INTER_LINEAR) > 0.5).astype(np.uint8)
+    mm, wm, fm = fit(main), fit(weapon), fit(foe)
+    if mm is None or not mm.any():
+        raise ValueError("主體遮罩是空的（白色＝主體）")
+    union = mm.copy()
+    pivot = "0.5,0.5"
+    if wm is not None and wm.any():
+        union = np.maximum(union, wm)
+        grip = (cv2.dilate(mm, np.ones((9, 9), np.uint8)) > 0) & (wm > 0)
+        ys, xs = np.nonzero(grip if grip.any() else wm)
+        pivot = "%.4f,%.4f" % (xs.mean() / w, (ys.mean() if grip.any() else ys.max()) / h)
+        mm = (mm & (1 - wm)).astype(np.uint8)
+    if fm is not None and fm.any():
+        union = np.maximum(union, fm)
+
+    def cut(mask):
+        if mask is None or not mask.any():
+            return np.zeros((h, w, 4), np.float32)
+        soft = cv2.GaussianBlur(cv2.erode(mask, np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), 1.2)
+        return np.concatenate([rgb, np.clip(soft, 0, 1)[..., None]], axis=2)
+
+    grow = max(5, int(round(w * float(inpaint_grow)))) | 1
+    wide = cv2.dilate(union.astype(np.uint8), np.ones((grow * 2 + 1, grow * 2 + 1), np.uint8)) * 255
+    bgr = cv2.cvtColor((rgb * 255).astype(np.uint8), cv2.COLOR_RGB2BGR)
+    filled = cv2.cvtColor(cv2.inpaint(bgr, wide, 5, cv2.INPAINT_TELEA), cv2.COLOR_BGR2RGB).astype(np.float32) / 255.0
+    return filled, cut(mm), cut(wm), cut(fm), pivot

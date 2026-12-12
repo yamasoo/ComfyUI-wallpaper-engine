@@ -1,0 +1,671 @@
+{
+ "id": "3fc7a051-2c13-4fe3-90f7-7f34f9576827",
+ "revision": 0,
+ "last_node_id": 11,
+ "last_link_id": 10,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "LoadImage",
+   "pos": [
+    40,
+    780
+   ],
+   "size": [
+    370,
+    440
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "image"
+     }
+    },
+    {
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "link": null,
+     "widget": {
+      "name": "upload"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1,
+      2
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "title": "完成画像（画像を選ぶだけ・塗り不要）"
+  },
+  {
+   "id": 2,
+   "type": "MangaPersonMask",
+   "pos": [
+    470,
+    780
+   ],
+   "size": [
+    331,
+    146
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 1
+    },
+    {
+     "name": "model",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "model"
+     }
+    },
+    {
+     "name": "auto_download",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "auto_download"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MangaPersonMask"
+   },
+   "widgets_values": [
+    "anime_seg/isnetis.onnx",
+    true
+   ],
+   "title": "人物マスク（ISNet アニメ人物）"
+  },
+  {
+   "id": 3,
+   "type": "LoadImage",
+   "pos": [
+    40,
+    1436
+   ],
+   "size": [
+    340,
+    440
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "image"
+     }
+    },
+    {
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "link": null,
+     "widget": {
+      "name": "upload"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": null
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      4
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "title": "【武器】マスク（既定でミュート）"
+  },
+  {
+   "id": 4,
+   "type": "LoadImage",
+   "pos": [
+    40,
+    1966
+   ],
+   "size": [
+    340,
+    440
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "image"
+     }
+    },
+    {
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "link": null,
+     "widget": {
+      "name": "upload"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": null
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      5
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "title": "【相手】マスク（既定でミュート）"
+  },
+  {
+   "id": 5,
+   "type": "T2VN_SubjectCutout",
+   "pos": [
+    40,
+    2622
+   ],
+   "size": [
+    370,
+    202
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 2
+    },
+    {
+     "name": "main_mask",
+     "type": "MASK",
+     "link": 3
+    },
+    {
+     "name": "weapon_mask",
+     "type": "MASK",
+     "link": 4,
+     "shape": 7
+    },
+    {
+     "name": "foe_mask",
+     "type": "MASK",
+     "link": 5,
+     "shape": 7
+    },
+    {
+     "name": "fill_grow",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fill_grow"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "plate",
+     "type": "IMAGE",
+     "links": [
+      6
+     ]
+    },
+    {
+     "name": "main_rgba",
+     "type": "IMAGE",
+     "links": [
+      7
+     ]
+    },
+    {
+     "name": "weapon_rgba",
+     "type": "IMAGE",
+     "links": [
+      8
+     ]
+    },
+    {
+     "name": "foe_rgba",
+     "type": "IMAGE",
+     "links": [
+      9
+     ]
+    },
+    {
+     "name": "weapon_pivot",
+     "type": "STRING",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_SubjectCutout"
+   },
+   "widgets_values": [
+    0.0066
+   ],
+   "title": "被写体の切り抜き（本体／武器／相手）"
+  },
+  {
+   "id": 6,
+   "type": "SaveImage",
+   "pos": [
+    470,
+    2622
+   ],
+   "size": [
+    340,
+    400
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 6
+    },
+    {
+     "name": "filename_prefix",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "filename_prefix"
+     }
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "scene/subject/%date:yyyy-MM-dd%/plate"
+   ],
+   "title": "保存（被写体を埋めた背景）"
+  },
+  {
+   "id": 7,
+   "type": "SaveImage",
+   "pos": [
+    470,
+    3112
+   ],
+   "size": [
+    340,
+    400
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 7
+    },
+    {
+     "name": "filename_prefix",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "filename_prefix"
+     }
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "scene/subject/%date:yyyy-MM-dd%/main"
+   ],
+   "title": "保存（本体 RGBA）"
+  },
+  {
+   "id": 8,
+   "type": "SaveImage",
+   "pos": [
+    470,
+    3602
+   ],
+   "size": [
+    352,
+    400
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 8
+    },
+    {
+     "name": "filename_prefix",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "filename_prefix"
+     }
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "scene/subject/%date:yyyy-MM-dd%/weapon"
+   ],
+   "title": "保存（武器 RGBA・既定でミュート）"
+  },
+  {
+   "id": 9,
+   "type": "SaveImage",
+   "pos": [
+    470,
+    4092
+   ],
+   "size": [
+    352,
+    400
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 9
+    },
+    {
+     "name": "filename_prefix",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "filename_prefix"
+     }
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "scene/subject/%date:yyyy-MM-dd%/foe"
+   ],
+   "title": "保存（相手 RGBA・既定でミュート）"
+  },
+  {
+   "id": 10,
+   "type": "PreviewAny",
+   "pos": [
+    470,
+    4582
+   ],
+   "size": [
+    420,
+    200
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "source",
+     "type": "*",
+     "link": 10
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "title": "武器の回転軸（グリップ位置 x,y）"
+  },
+  {
+   "id": 11,
+   "type": "Note",
+   "pos": [
+    40,
+    86
+   ],
+   "size": [
+    560,
+    478
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "Note"
+   },
+   "widgets_values": [
+    "【被写体の切り抜き（アクションシーン）】本体・武器・相手をそれぞれ透過切り抜き（RGBA PNG）にし、抜けた場所を背景で埋めます。AVG アクションシーンの「被写体モーション」用：背景は動かさず、キャラ／武器／相手だけを動かしたりポーズを切り替えたりします。\n1. 画像を ComfyUI/input にコピーし「完成画像」で選びます。本体は Manga-Screentone の人物マスクで自動検出します（モデルは初回に自動ダウンロード）。メカなど人物以外は手塗りマスクに差し替えてください。\n2. 武器（刀剣・銃）と相手は手塗りです。「武器」「相手」マスクの LoadImage のミュートを解除（Ctrl+M）し、右クリック → Open in MaskEditor で塗って Save、対応する保存ノードのミュートも解除します。武器は握っている手まで塗ってください。グリップ（武器と本体の接点）が振る際の回転軸になります。位置は「武器の回転軸」出力で確認できます。\n3. 出力：被写体を埋めた背景、本体 RGBA、武器 RGBA、相手 RGBA。武器は本体から差し引かれるので、本体の画像には含まれません。\n• 背景の埋め込みは OpenCV inpaint（速いが粗く、細かい背景ではぼけます）。きれいにしたい場合は埋めた画像を部分的に描き直してください。\n• opencv-python-headless が必要です。"
+   ],
+   "title": "説明"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   2,
+   0,
+   "IMAGE"
+  ],
+  [
+   2,
+   1,
+   0,
+   5,
+   0,
+   "IMAGE"
+  ],
+  [
+   3,
+   2,
+   0,
+   5,
+   1,
+   "MASK"
+  ],
+  [
+   4,
+   3,
+   1,
+   5,
+   2,
+   "MASK"
+  ],
+  [
+   5,
+   4,
+   1,
+   5,
+   3,
+   "MASK"
+  ],
+  [
+   6,
+   5,
+   0,
+   6,
+   0,
+   "IMAGE"
+  ],
+  [
+   7,
+   5,
+   1,
+   7,
+   0,
+   "IMAGE"
+  ],
+  [
+   8,
+   5,
+   2,
+   8,
+   0,
+   "IMAGE"
+  ],
+  [
+   9,
+   5,
+   3,
+   9,
+   0,
+   "IMAGE"
+  ],
+  [
+   10,
+   5,
+   4,
+   10,
+   0,
+   "STRING"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "説明",
+   "bounding": [
+    0,
+    0,
+    640,
+    604
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "1 画像 → 被写体マスク（自動）",
+   "bounding": [
+    0,
+    694,
+    841,
+    566
+   ],
+   "color": "#a1309b",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "2 武器／相手のマスクを手塗り（既定でミュート）",
+   "bounding": [
+    0,
+    1350,
+    420,
+    1096
+   ],
+   "color": "#88A",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "3 切り抜き → 保存",
+   "bounding": [
+    0,
+    2536,
+    930,
+    2286
+   ],
+   "color": "#6a8f4e",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "title": "public_subject_cutout"
+ },
+ "version": 0.4
+}

@@ -11,7 +11,10 @@ PUBLIC = {
     "T2VN_MotionMask": "Motion Mask Cleanup / 擺動遮罩整理 / 揺れマスク整理",
     "T2VN_FaceCrop": "Face Crop (Upright) / 臉部轉正裁切 / 顔の正立切り出し",
     "T2VN_FacePaste": "Face Paste / 臉部貼回 / 顔の貼り戻し",
-    "T2VN_MaskRefine": "Mask Color Refine / 遮罩色彩精修 / マスク色精密化"
+    "T2VN_MaskRefine": "Mask Color Refine / 遮罩色彩精修 / マスク色精密化",
+    "T2VN_RegionCrop": "Region Crop (any shape) / 區域裁切（任意形狀）/ 領域の切り出し（任意の形）",
+    "T2VN_RegionPaste": "Region Paste (diff image / eyes & mouth) / 區域貼回（差分圖、眼口）/ 領域の貼り戻し（差分画像・目口）",
+    "T2VN_SubjectCutout": "Subject Cutout (subject / weapon / foe) / 主體切出（主體、武器、對手）/ 被写体の切り抜き（本体・武器・相手）"
 }
 NODE_CLASS_MAPPINGS = {k: v for k, v in _ALL.items() if k in PUBLIC}
 NODE_DISPLAY_NAME_MAPPINGS = dict(PUBLIC)

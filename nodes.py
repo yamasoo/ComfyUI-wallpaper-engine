@@ -426,6 +426,86 @@ class T2VNFacePaste:
         return (face_nodes._out_img(res), face_nodes._out_mask(alpha))
 
 
+class T2VNRegionCrop:
+    """區域裁切：把遮罩區域（任何形狀、斜的也行）的外接正方形裁出來，給局部重繪用。眼睛、嘴、臉紅、手上的小物件…都能用。"""
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {
+            "image": ("IMAGE",),
+            "mask": ("MASK", {"tooltip": "要重繪的地方（白色）：LoadImage 右鍵 Open in MaskEditor 用筆刷塗，只塗要改的那一小塊"}),
+            "padding_scale": ("FLOAT", {"default": 2.6, "min": 1.2, "max": 8.0, "step": 0.1, "tooltip": "裁切範圍是區域外接框的幾倍（給模型看周圍的臉，太小會畫不出上下文）"}),
+            "size": ("INT", {"default": 1024, "min": 256, "max": 2048, "step": 64}),
+        }, "optional": {
+            "min_side": ("INT", {"default": 256, "min": 64, "max": 2048, "step": 32, "tooltip": "裁切正方形的最小邊長（像素，原圖尺寸）"}),
+            "feather": ("FLOAT", {"default": 0.06, "min": 0.0, "max": 0.3, "step": 0.01, "tooltip": "區域邊緣羽化（占區域大小的比例）"}),
+        }}
+
+    RETURN_TYPES = ("IMAGE", "MASK", "T2VN_REGION")
+    RETURN_NAMES = ("crop", "crop_mask", "region_info")
+    FUNCTION = "run"
+    CATEGORY = CATEGORY
+
+    def run(self, image, mask, padding_scale, size, min_side=256, feather=0.06):
+        from . import face_nodes
+
+        crop, cmask, info = face_nodes.region_crop(image, mask, padding_scale, size, min_side, feather)
+        return (face_nodes._out_img(crop), face_nodes._out_mask(cmask), info)
+
+
+class T2VNRegionPaste:
+    """區域貼回：把重繪好的小圖貼回原圖的區域。image 是只有區域被換掉的全圖（＝差分圖），blend_mask 是全圖尺寸的區域遮罩；
+    直接接到場景組裝的 eyes／mouth 的 image／mask，或存成 AVG 的差分圖。"""
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {
+            "original": ("IMAGE",), "edited": ("IMAGE", {"tooltip": "重繪後的小圖（和 crop 同一張，已畫好閉眼、張嘴、微笑…）"}),
+            "region_info": ("T2VN_REGION",),
+            "only_changes": ("BOOLEAN", {"default": False, "tooltip": "只留明顯改過的地方（眼睛建議開：閉眼以外的膚色、陰影不跟著變）"}),
+            "change_threshold": ("FLOAT", {"default": 0.1, "min": 0.01, "max": 0.6, "step": 0.01, "tooltip": "只留改過的地方時，色差超過多少才算改過"}),
+        }}
+
+    RETURN_TYPES = ("IMAGE", "MASK")
+    RETURN_NAMES = ("image", "blend_mask")
+    FUNCTION = "run"
+    CATEGORY = CATEGORY
+
+    def run(self, original, edited, region_info, only_changes, change_threshold):
+        from . import face_nodes
+
+        res, alpha = face_nodes.region_paste(original, edited, region_info, only_changes, change_threshold)
+        return (face_nodes._out_img(res), face_nodes._out_mask(alpha))
+
+
+class T2VNSubjectCutout:
+    """主體切出（動作戲用）：把主體、武器、對手各切成去背圖（RGBA），原本的位置補成背景。
+    武器會從主體扣掉（獨立一層，握把當轉軸）。輸出的 RGBA 可直接存成 PNG，給 AVG 的「主體位移」當姿勢圖。"""
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {
+            "image": ("IMAGE",),
+            "main_mask": ("MASK", {"tooltip": "主體（人物／機體）：自動遮罩（Manga Person Mask）或手塗"}),
+        }, "optional": {
+            "weapon_mask": ("MASK", {"tooltip": "武器（刀劍槍），要塗到握住的手；不接＝沒有"}),
+            "foe_mask": ("MASK", {"tooltip": "對手；不接＝沒有"}),
+            "fill_grow": ("FLOAT", {"default": 0.0066, "min": 0.0, "max": 0.05, "step": 0.001, "tooltip": "補背景時遮罩外擴多少（占圖寬的比例），避免留下輪廓"}),
+        }}
+
+    RETURN_TYPES = ("IMAGE", "IMAGE", "IMAGE", "IMAGE", "STRING")
+    RETURN_NAMES = ("plate", "main_rgba", "weapon_rgba", "foe_rgba", "weapon_pivot")
+    FUNCTION = "run"
+    CATEGORY = CATEGORY
+
+    def run(self, image, main_mask, weapon_mask=None, foe_mask=None, fill_grow=0.0066):
+        from . import face_nodes
+
+        plate, main, weapon, foe, pivot = face_nodes.subject_cutout(image, main_mask, weapon_mask, foe_mask, fill_grow)
+        o = face_nodes._out_img
+        return (o(plate), o(main), o(weapon), o(foe), pivot)
+
+
 class T2VNSceneRender:
     """把場景 HTML 渲染成可無縫循環的影片／動圖／PNG 序列／單張圖（需要 playwright；影片與動圖還需要 ffmpeg）。"""
 
@@ -494,7 +574,9 @@ class T2VNSceneExportWE:
 NODE_CLASS_MAPPINGS = {"T2VN_SceneMaps": T2VNSceneMaps, "T2VN_SceneBuild": T2VNSceneBuild, "T2VN_SceneBuildSimple": T2VNSceneBuildSimple,
                       "T2VN_SceneConfig": T2VNSceneConfig, "T2VN_SceneBuildWhole": T2VNSceneBuildWhole,
                       "T2VN_SceneRender": T2VNSceneRender, "T2VN_SceneExportWE": T2VNSceneExportWE,
-                      "T2VN_MotionMask": T2VNMotionMask, "T2VN_FaceCrop": T2VNFaceCrop, "T2VN_FacePaste": T2VNFacePaste, "T2VN_MaskRefine": T2VNMaskRefine}
+                      "T2VN_MotionMask": T2VNMotionMask, "T2VN_FaceCrop": T2VNFaceCrop, "T2VN_FacePaste": T2VNFacePaste, "T2VN_MaskRefine": T2VNMaskRefine,
+                      "T2VN_RegionCrop": T2VNRegionCrop, "T2VN_RegionPaste": T2VNRegionPaste, "T2VN_SubjectCutout": T2VNSubjectCutout}
 NODE_DISPLAY_NAME_MAPPINGS = {"T2VN_SceneMaps": "場景地圖（深度／水面／天空）", "T2VN_SceneBuild": "場景組裝（背景＋角色＋特效 → HTML）", "T2VN_SceneBuildSimple": "場景組裝（簡易：姿勢＋位置）",
                            "T2VN_SceneConfig": "場景設定（預設／氣氛／風）", "T2VN_SceneBuildWhole": "場景組裝（整張圖）", "T2VN_SceneRender": "場景渲染（影片／動圖／圖）", "T2VN_SceneExportWE": "匯出 Wallpaper Engine 專案",
-                           "T2VN_MotionMask": "擺動遮罩整理", "T2VN_FaceCrop": "臉部轉正裁切（眼／口重繪用）", "T2VN_FacePaste": "臉部貼回（眼／口）", "T2VN_MaskRefine": "遮罩色彩精修（色彩選取）"}
+                           "T2VN_MotionMask": "擺動遮罩整理", "T2VN_FaceCrop": "臉部轉正裁切（眼／口重繪用）", "T2VN_FacePaste": "臉部貼回（眼／口）", "T2VN_MaskRefine": "遮罩色彩精修（色彩選取）",
+                           "T2VN_RegionCrop": "區域裁切（局部重繪用）", "T2VN_RegionPaste": "區域貼回（差分圖／眼口）", "T2VN_SubjectCutout": "主體切出（動作戲：主體／武器／對手）"}
