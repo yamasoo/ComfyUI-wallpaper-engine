@@ -1,5 +1,7 @@
 # ComfyUI 本來就有 numpy、Pillow、torch。其餘：
 scipy
+# 臉部偵測節點（T2VN_FaceDetect）需要；其他節點不需要。通常已隨 ComfyUI 的其他節點裝好：
+onnxruntime
 # 遮罩／臉部節點與場景清理還需要 opencv（刻意不自動安裝，避免蓋掉你已經裝的 opencv-python）：
 #   pip install opencv-python-headless
 # 渲染 MP4／GIF／PNG 另外需要：pip install playwright（再 playwright install chromium）與系統的 ffmpeg
