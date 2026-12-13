@@ -24,8 +24,8 @@ PRESET_IDS = ["clear", "sakura", "leaf", "maple", "snow", "rain", "storm", "fire
 PRESET_LABELS = {"clear": "晴·光塵", "sakura": "春·櫻吹雪", "leaf": "初夏·落葉", "maple": "秋·楓葉", "snow": "冬·雪",
                  "rain": "雨", "storm": "暴風雨", "firefly": "夏夜·螢火", "ember": "火星", "none": "無粒子",
                  "window": "室內·窗光塵", "tea": "室內·茶煙", "lamp": "室內·夜燈光斑", "candle": "室內·燭光"}
-MOOD_IDS = ["day", "dusk", "rain", "snow", "night", "indoor_day", "indoor_night", "candle"]
-MOOD_LABELS = {"day": "晴", "dusk": "黃昏", "rain": "陰雨", "snow": "雪日", "night": "夜",
+MOOD_IDS = ["neutral", "day", "dusk", "rain", "snow", "night", "indoor_day", "indoor_night", "candle"]
+MOOD_LABELS = {"neutral": "原圖無濾鏡", "day": "晴", "dusk": "黃昏", "rain": "陰雨", "snow": "雪日", "night": "夜",
                "indoor_day": "室內·日光", "indoor_night": "室內·夜燈", "candle": "燭光"}
 
 # ───────────────────────── 立繪清理（RGBA 出圖的底噪／影子／碎片） ─────────────────────────

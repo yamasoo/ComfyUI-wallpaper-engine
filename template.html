@@ -56,6 +56,7 @@ const windSpeed = (l) => { const a = Math.max(0, Math.min(5, l)), i = Math.floor
 
 /* 氣氛（色調／光線／霧） */
 const MOODS = {
+  neutral: { name: "原圖無濾鏡", exp: 1.00, sat: 1.00, tint: [1.00, 1.00, 1.00], rays: 0.0, mist: 0.0, bloom: 0.0, rimAmt: 0.0, rimCol: [1.00, 1.00, 1.00] },
   day:  { name: "晴",   exp: 1.00, sat: 1.00, tint: [1.00, 1.00, 1.00], rays: 1.0, mist: 1.0, bloom: 1.0, rimAmt: 1.0, rimCol: [1.00, 0.85, 0.60] },
   dusk: { name: "黃昏", exp: 0.94, sat: 1.08, tint: [1.12, 0.93, 0.78], rays: 1.3, mist: 1.0, bloom: 1.1, rimAmt: 1.2, rimCol: [1.00, 0.70, 0.40] },
   rain: { name: "陰雨", exp: 0.78, sat: 0.70, tint: [0.90, 0.97, 1.08], rays: 0.1, mist: 1.6, bloom: 0.5, rimAmt: 0.2, rimCol: [0.75, 0.85, 1.00] },
@@ -94,7 +95,7 @@ const PRESETS = {
   tea:     { name: "室內·茶煙",     wind: 0, mood: "indoor_day",   mix: { steam: 1, dust: 0.7 } },
   lamp:    { name: "室內·夜燈光斑", wind: 0, mood: "indoor_night", mix: { bokeh: 1, dust: 0.5 } },
   candle:  { name: "室內·燭光",     wind: 0, mood: "candle",       mix: { ember: 0.25, bokeh: 0.5, dust: 0.6 } },
-  none:    { name: "無粒子",      wind: 1, mood: "day",  mix: {} },
+  none:    { name: "無粒子",      wind: 1, mood: "neutral",  mix: {} },
 };
 
 /* ================= 狀態 ================= */

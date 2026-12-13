@@ -44,7 +44,9 @@ All extra outputs (MP4, GIF, single PNG, Wallpaper Engine project) are in the la
 
 | Node | What it does |
 |---|---|
-| Scene Config | Preset (particles), mood, wind level, sun position, **layout (full view / fill)**: tall pictures default to full view, with the sides filled by a blurred copy of the picture instead of being cropped. |
+| Scene Config | Preset (particles), mood (including `neutral` no-filter), wind level, sun position, **layout (full view / fill)**: tall pictures default to full view, with the sides filled by a blurred copy of the picture instead of being cropped. |
+| Cinematic Scene (Dual-Pass FX & Timeline) | Dual-pass WebGL2 dynamic scene with neutral no-filter mood, camera zoom/shake/tilt, vignette, letterbox, speedlines, motion/radial blur, interactive loupe, skin-masked soft blush, heartbeat pulse, elastic physics mask (`elastic_mask`), multi-phase loop timeline, and Wallpaper Engine export. |
+| Timeline Loop Preset | Built-in multi-phase loop presets (calm breath, tension build, dramatic focus, heartbeat wave, action burst) or custom JSON phase array for Cinematic Scene. |
 | Face Detect (anime) | Finds faces and outputs face, eyes, mouth and cheeks masks (eyes and mouth are estimated from the face box by proportion). Needs `onnxruntime` and a face-box model (`ComfyUI/models/anime_face/model.onnx`, about 45 MB; tick `auto_download`). For image tags (WD14) install a WD14 tagger node separately; none is bundled. |
 | Scene Maps | Depth / water / sky maps from a background (connect a depth image for good results). |
 | Scene Build (Whole Image) | One picture (character + scene). Optional person mask → character layer; motion mask → only hair / clothes sway; eye / mouth layers → blink / talk. `motion_strength` and `root_fix_percent` tune the sway. |

@@ -1,4 +1,11 @@
 """ComfyUI-wallpaper-engine：把背景、人物與特效組成動態場景（單檔 WebGL2 HTML、Wallpaper Engine 專案、可無縫循環的影片）。"""
+import importlib
+from pathlib import Path
+
+from .cinematic_nodes import (
+    NODE_CLASS_MAPPINGS as _CINEMATIC_CLASSES,
+    NODE_DISPLAY_NAME_MAPPINGS as _CINEMATIC_NAMES,
+)
 from .nodes import NODE_CLASS_MAPPINGS as _ALL
 
 PUBLIC = {
@@ -15,8 +22,21 @@ PUBLIC = {
     "T2VN_RegionCrop": "Region Crop (any shape) / 區域裁切（任意形狀）/ 領域の切り出し（任意の形）",
     "T2VN_RegionPaste": "Region Paste (diff image / eyes & mouth) / 區域貼回（差分圖、眼口）/ 領域の貼り戻し（差分画像・目口）",
     "T2VN_FaceDetect": "Face Detect (anime: face / eyes / mouth / cheeks masks) / 臉部偵測（動漫：臉、眼、口、臉頰遮罩）/ 顔検出（アニメ：顔・目・口・頬マスク）",
-    "T2VN_SubjectCutout": "Subject Cutout (subject / weapon / foe) / 主體切出（主體、武器、對手）/ 被写体の切り抜き（本体・武器・相手）"
+    "T2VN_SubjectCutout": "Subject Cutout (subject / weapon / foe) / 主體切出（主體、武器、對手）/ 被写体の切り抜き（本体・武器・相手）",
 }
 NODE_CLASS_MAPPINGS = {k: v for k, v in _ALL.items() if k in PUBLIC}
 NODE_DISPLAY_NAME_MAPPINGS = dict(PUBLIC)
+
+NODE_CLASS_MAPPINGS.update(_CINEMATIC_CLASSES)
+NODE_DISPLAY_NAME_MAPPINGS.update(_CINEMATIC_NAMES)
+
+# 可選的本機擴充掛載點（local_ext/ 已加入 .gitignore，僅在本機存在時自動載入）
+if (Path(__file__).resolve().parent / "local_ext" / "nodes.py").is_file():
+    try:
+        _local = importlib.import_module(".local_ext.nodes", __name__)
+        NODE_CLASS_MAPPINGS.update(getattr(_local, "NODE_CLASS_MAPPINGS", {}))
+        NODE_DISPLAY_NAME_MAPPINGS.update(getattr(_local, "NODE_DISPLAY_NAME_MAPPINGS", {}))
+    except Exception as _exc:  # noqa: BLE001
+        print(f"[ComfyUI-wallpaper-engine] local_ext load skipped: {_exc}")
+
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS"]
