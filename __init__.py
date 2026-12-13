@@ -14,6 +14,7 @@ PUBLIC = {
     "T2VN_MaskRefine": "Mask Color Refine / 遮罩色彩精修 / マスク色精密化",
     "T2VN_RegionCrop": "Region Crop (any shape) / 區域裁切（任意形狀）/ 領域の切り出し（任意の形）",
     "T2VN_RegionPaste": "Region Paste (diff image / eyes & mouth) / 區域貼回（差分圖、眼口）/ 領域の貼り戻し（差分画像・目口）",
+    "T2VN_FaceDetect": "Face Detect (anime: face / eyes / mouth / cheeks masks) / 臉部偵測（動漫：臉、眼、口、臉頰遮罩）/ 顔検出（アニメ：顔・目・口・頬マスク）",
     "T2VN_SubjectCutout": "Subject Cutout (subject / weapon / foe) / 主體切出（主體、武器、對手）/ 被写体の切り抜き（本体・武器・相手）"
 }
 NODE_CLASS_MAPPINGS = {k: v for k, v in _ALL.items() if k in PUBLIC}

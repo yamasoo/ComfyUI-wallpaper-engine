@@ -1,0 +1,2737 @@
+{
+ "id": "fbc11d92-0aad-4c2f-9f18-804e7a5acda7",
+ "revision": 0,
+ "last_node_id": 35,
+ "last_link_id": 56,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "UNETLoader",
+   "pos": [
+    40,
+    3314
+   ],
+   "size": [
+    320,
+    146
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "unet_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "unet_name"
+     }
+    },
+    {
+     "name": "weight_dtype",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "weight_dtype"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "anima-preview.safetensors",
+    "default"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "CLIPLoader",
+   "pos": [
+    40,
+    3550
+   ],
+   "size": [
+    320,
+    178
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "clip_name"
+     }
+    },
+    {
+     "name": "type",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "type"
+     }
+    },
+    {
+     "name": "device",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "device"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      2,
+      21,
+      37,
+      38
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader"
+   },
+   "widgets_values": [
+    "qwen_3_06b_base.safetensors",
+    "lumina2",
+    "default"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "VAELoader",
+   "pos": [
+    40,
+    3818
+   ],
+   "size": [
+    320,
+    114
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "vae_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "vae_name"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      18,
+      27,
+      34,
+      44
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "qwen_image_vae.safetensors"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "ModelSamplingAuraFlow",
+   "pos": [
+    420,
+    3314
+   ],
+   "size": [
+    320,
+    114
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 1
+    },
+    {
+     "name": "shift",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shift"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      22,
+      39
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ModelSamplingAuraFlow"
+   },
+   "widgets_values": [
+    5
+   ]
+  },
+  {
+   "id": 5,
+   "type": "CLIPTextEncode",
+   "pos": [
+    420,
+    3518
+   ],
+   "size": [
+    420,
+    230
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 2
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      24
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "worst quality, bad quality, very displeasing, (extra arms:1.5), (extra legs:1.5), (extra digit:1.5), bad hands, jpeg, watermark, username, score_1, score_2, score_3, score_4, score_5, border, frame, text, logo, speech bubble"
+   ],
+   "title": "Negative prompt (for repainting)"
+  },
+  {
+   "id": 6,
+   "type": "LoadImage",
+   "pos": [
+    40,
+    1092
+   ],
+   "size": [
+    480,
+    440
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "image"
+     }
+    },
+    {
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "link": null,
+     "widget": {
+      "name": "upload"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      3,
+      4,
+      6,
+      8,
+      13,
+      15,
+      28,
+      31,
+      45,
+      56
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "title": "Finished image (just pick the picture, no painting)"
+  },
+  {
+   "id": 7,
+   "type": "MangaPersonMask",
+   "pos": [
+    580,
+    1092
+   ],
+   "size": [
+    423,
+    146
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 3
+    },
+    {
+     "name": "model",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "model"
+     }
+    },
+    {
+     "name": "auto_download",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "auto_download"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MangaPersonMask"
+   },
+   "widgets_values": [
+    "anime_seg/isnetis.onnx",
+    true
+   ],
+   "title": "Person mask (ISNet anime segmentation)"
+  },
+  {
+   "id": 8,
+   "type": "MangaDepthMask",
+   "pos": [
+    580,
+    1328
+   ],
+   "size": [
+    363,
+    146
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 4
+    },
+    {
+     "name": "model",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "model"
+     }
+    },
+    {
+     "name": "auto_download",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "auto_download"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      5
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MangaDepthMask"
+   },
+   "widgets_values": [
+    "depth_anything_v2_small/model.onnx",
+    true
+   ],
+   "title": "Depth (Depth Anything V2 Small)"
+  },
+  {
+   "id": 9,
+   "type": "MaskToImage",
+   "pos": [
+    1063,
+    1092
+   ],
+   "size": [
+    320,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 5
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MaskToImage"
+   },
+   "title": "Depth → image"
+  },
+  {
+   "id": 10,
+   "type": "T2VN_SceneConfig",
+   "pos": [
+    1443,
+    1092
+   ],
+   "size": [
+    397,
+    306
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "preset",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "preset"
+     }
+    },
+    {
+     "name": "mood",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "mood"
+     }
+    },
+    {
+     "name": "wind_level",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "wind_level"
+     }
+    },
+    {
+     "name": "sun_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "sun_x"
+     }
+    },
+    {
+     "name": "sun_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "sun_y"
+     }
+    },
+    {
+     "name": "export_wallpaper_engine",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "export_wallpaper_engine"
+     }
+    },
+    {
+     "name": "fit_mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "fit_mode"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "config",
+     "type": "T2VN_CONFIG",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_SceneConfig"
+   },
+   "widgets_values": [
+    "晴·光塵 | clear",
+    "依預設",
+    -1,
+    0.9,
+    0.05,
+    false,
+    "自動（直圖完整顯示、橫圖填滿） | auto"
+   ],
+   "title": "Scene config (preset / mood / wind)"
+  },
+  {
+   "id": 11,
+   "type": "T2VN_SceneMaps",
+   "pos": [
+    1443,
+    1488
+   ],
+   "size": [
+    340,
+    136
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "background",
+     "type": "IMAGE",
+     "link": 6
+    },
+    {
+     "name": "guess_water",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "guess_water"
+     }
+    },
+    {
+     "name": "depth",
+     "type": "IMAGE",
+     "link": 7,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "maps",
+     "type": "IMAGE",
+     "links": [
+      11
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_SceneMaps"
+   },
+   "widgets_values": [
+    false
+   ],
+   "title": "Scene maps"
+  },
+  {
+   "id": 12,
+   "type": "T2VN_SceneBuildWhole",
+   "pos": [
+    1900,
+    1092
+   ],
+   "size": [
+    340,
+    482
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 8
+    },
+    {
+     "name": "config",
+     "type": "T2VN_CONFIG",
+     "link": 9
+    },
+    {
+     "name": "name",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "name"
+     }
+    },
+    {
+     "name": "character_mask",
+     "type": "MASK",
+     "link": 10,
+     "shape": 7
+    },
+    {
+     "name": "maps",
+     "type": "IMAGE",
+     "link": 11,
+     "shape": 7
+    },
+    {
+     "name": "mask_grow",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "mask_grow"
+     },
+     "shape": 7
+    },
+    {
+     "name": "mask_feather",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "mask_feather"
+     },
+     "shape": 7
+    },
+    {
+     "name": "mask_max_cover",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "mask_max_cover"
+     },
+     "shape": 7
+    },
+    {
+     "name": "motion_mask",
+     "type": "MASK",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "motion_blur",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "motion_blur"
+     },
+     "shape": 7
+    },
+    {
+     "name": "eyes_image",
+     "type": "IMAGE",
+     "link": 48,
+     "shape": 7
+    },
+    {
+     "name": "eye_mask",
+     "type": "MASK",
+     "link": 49,
+     "shape": 7
+    },
+    {
+     "name": "mouth_image",
+     "type": "IMAGE",
+     "link": 50,
+     "shape": 7
+    },
+    {
+     "name": "mouth_mask",
+     "type": "MASK",
+     "link": 51,
+     "shape": 7
+    },
+    {
+     "name": "motion_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "motion_strength"
+     },
+     "shape": 7
+    },
+    {
+     "name": "root_fix_percent",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "root_fix_percent"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "html_path",
+     "type": "STRING",
+     "links": [
+      12,
+      52,
+      53,
+      54,
+      55
+     ]
+    },
+    {
+     "name": "wallpaper_engine_dir",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_SceneBuildWhole"
+   },
+   "widgets_values": [
+    "scene_single_faces_auto",
+    8,
+    1.0,
+    0.95,
+    12,
+    1.0,
+    4.0
+   ],
+   "title": "Scene build (whole image)"
+  },
+  {
+   "id": 13,
+   "type": "PreviewAny",
+   "pos": [
+    2300,
+    1092
+   ],
+   "size": [
+    420,
+    200
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "source",
+     "type": "*",
+     "link": 12
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "title": "HTML path"
+  },
+  {
+   "id": 14,
+   "type": "T2VN_FaceDetect",
+   "pos": [
+    40,
+    1840
+   ],
+   "size": [
+    480,
+    352
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 13
+    },
+    {
+     "name": "model",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "model"
+     }
+    },
+    {
+     "name": "which",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "which"
+     }
+    },
+    {
+     "name": "threshold",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "threshold"
+     }
+    },
+    {
+     "name": "feather",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "feather"
+     },
+     "shape": 7
+    },
+    {
+     "name": "auto_download",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "auto_download"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "face_mask",
+     "type": "MASK",
+     "links": null
+    },
+    {
+     "name": "eyes_mask",
+     "type": "MASK",
+     "links": [
+      14,
+      16
+     ]
+    },
+    {
+     "name": "mouth_mask",
+     "type": "MASK",
+     "links": [
+      32
+     ]
+    },
+    {
+     "name": "cheeks_mask",
+     "type": "MASK",
+     "links": null
+    },
+    {
+     "name": "face_boxes",
+     "type": "STRING",
+     "links": null
+    },
+    {
+     "name": "face_count",
+     "type": "INT",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_FaceDetect"
+   },
+   "widgets_values": [
+    "model.onnx",
+    "最大的臉",
+    0.307,
+    0.01,
+    true
+   ],
+   "title": "Face detect (anime: finds the eyes and mouth automatically)"
+  },
+  {
+   "id": 15,
+   "type": "MaskPreview",
+   "pos": [
+    580,
+    2354
+   ],
+   "size": [
+    448,
+    400
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 14
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MaskPreview"
+   },
+   "title": "Eyes position preview (white = repainted)"
+  },
+  {
+   "id": 16,
+   "type": "T2VN_RegionCrop",
+   "pos": [
+    580,
+    1840
+   ],
+   "size": [
+    340,
+    254
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 15
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 16
+    },
+    {
+     "name": "padding_scale",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "padding_scale"
+     }
+    },
+    {
+     "name": "size",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "size"
+     }
+    },
+    {
+     "name": "min_side",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "min_side"
+     },
+     "shape": 7
+    },
+    {
+     "name": "feather",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "feather"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "crop",
+     "type": "IMAGE",
+     "links": [
+      17
+     ]
+    },
+    {
+     "name": "crop_mask",
+     "type": "MASK",
+     "links": [
+      20
+     ]
+    },
+    {
+     "name": "region_info",
+     "type": "T2VN_REGION",
+     "links": [
+      30
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_RegionCrop"
+   },
+   "widgets_values": [
+    2.6,
+    1024,
+    256,
+    0.06
+   ],
+   "title": "Region crop (eyes)"
+  },
+  {
+   "id": 17,
+   "type": "VAEEncode",
+   "pos": [
+    1088,
+    1840
+   ],
+   "size": [
+    320,
+    104
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 17
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 18
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      19
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEEncode"
+   }
+  },
+  {
+   "id": 18,
+   "type": "SetLatentNoiseMask",
+   "pos": [
+    1468,
+    1840
+   ],
+   "size": [
+    320,
+    104
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 19
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 20
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      25
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SetLatentNoiseMask"
+   }
+  },
+  {
+   "id": 19,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1468,
+    2034
+   ],
+   "size": [
+    420,
+    230
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 21
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      23
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "newest, masterpiece, best quality, 1girl, closed eyes, eyes closed, eyelashes"
+   ],
+   "title": "Repaint prompt (eyes)"
+  },
+  {
+   "id": 20,
+   "type": "KSampler",
+   "pos": [
+    2008,
+    1840
+   ],
+   "size": [
+    330,
+    372
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 22
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 23
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 24
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 25
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "steps",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "steps"
+     }
+    },
+    {
+     "name": "cfg",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "cfg"
+     }
+    },
+    {
+     "name": "sampler_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "sampler_name"
+     }
+    },
+    {
+     "name": "scheduler",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "scheduler"
+     }
+    },
+    {
+     "name": "denoise",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "denoise"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      26
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    0,
+    "randomize",
+    24,
+    4.0,
+    "er_sde",
+    "simple",
+    0.7
+   ],
+   "title": "Repaint (eyes)"
+  },
+  {
+   "id": 21,
+   "type": "VAEDecode",
+   "pos": [
+    2398,
+    1840
+   ],
+   "size": [
+    320,
+    104
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 26
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 27
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      29
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 22,
+   "type": "T2VN_RegionPaste",
+   "pos": [
+    2778,
+    1840
+   ],
+   "size": [
+    340,
+    190
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "original",
+     "type": "IMAGE",
+     "link": 28
+    },
+    {
+     "name": "edited",
+     "type": "IMAGE",
+     "link": 29
+    },
+    {
+     "name": "region_info",
+     "type": "T2VN_REGION",
+     "link": 30
+    },
+    {
+     "name": "only_changes",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "only_changes"
+     }
+    },
+    {
+     "name": "change_threshold",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "change_threshold"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      48
+     ]
+    },
+    {
+     "name": "blend_mask",
+     "type": "MASK",
+     "links": [
+      49
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_RegionPaste"
+   },
+   "widgets_values": [
+    true,
+    0.1
+   ],
+   "title": "Region paste (eyes)"
+  },
+  {
+   "id": 23,
+   "type": "T2VN_RegionCrop",
+   "pos": [
+    580,
+    2844
+   ],
+   "size": [
+    340,
+    254
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 31
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 32
+    },
+    {
+     "name": "padding_scale",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "padding_scale"
+     }
+    },
+    {
+     "name": "size",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "size"
+     }
+    },
+    {
+     "name": "min_side",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "min_side"
+     },
+     "shape": 7
+    },
+    {
+     "name": "feather",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "feather"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "crop",
+     "type": "IMAGE",
+     "links": [
+      33
+     ]
+    },
+    {
+     "name": "crop_mask",
+     "type": "MASK",
+     "links": [
+      36
+     ]
+    },
+    {
+     "name": "region_info",
+     "type": "T2VN_REGION",
+     "links": [
+      47
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_RegionCrop"
+   },
+   "widgets_values": [
+    2.6,
+    1024,
+    256,
+    0.06
+   ],
+   "title": "Region crop (mouth)"
+  },
+  {
+   "id": 24,
+   "type": "VAEEncode",
+   "pos": [
+    1088,
+    2354
+   ],
+   "size": [
+    320,
+    104
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 33
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 34
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      35
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEEncode"
+   }
+  },
+  {
+   "id": 25,
+   "type": "SetLatentNoiseMask",
+   "pos": [
+    1468,
+    2354
+   ],
+   "size": [
+    320,
+    104
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 35
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 36
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      42
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SetLatentNoiseMask"
+   }
+  },
+  {
+   "id": 26,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1468,
+    2548
+   ],
+   "size": [
+    420,
+    230
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 37
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      40
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "newest, masterpiece, best quality, 1girl, mouth slightly open, small parted lips, matte lips, flat shading, soft shadow, small mouth opening"
+   ],
+   "title": "Repaint prompt (mouth)"
+  },
+  {
+   "id": 27,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1468,
+    2868
+   ],
+   "size": [
+    480,
+    230
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 38
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      41
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "worst quality, bad quality, very displeasing, (extra arms:1.5), (extra legs:1.5), (extra digit:1.5), bad hands, jpeg, watermark, username, score_1, score_2, score_3, score_4, score_5, border, frame, text, logo, speech bubble, wide open mouth, big open mouth, shouting, teeth, tongue, saliva, wet lips, glossy lips, lip gloss, shiny, specular highlight, reflection, glare"
+   ],
+   "title": "Negative prompt (mouth: no glare / teeth / wide opening)"
+  },
+  {
+   "id": 28,
+   "type": "KSampler",
+   "pos": [
+    2008,
+    2354
+   ],
+   "size": [
+    330,
+    372
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 39
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 40
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 41
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 42
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "steps",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "steps"
+     }
+    },
+    {
+     "name": "cfg",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "cfg"
+     }
+    },
+    {
+     "name": "sampler_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "sampler_name"
+     }
+    },
+    {
+     "name": "scheduler",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "scheduler"
+     }
+    },
+    {
+     "name": "denoise",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "denoise"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      43
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    0,
+    "randomize",
+    24,
+    4.0,
+    "er_sde",
+    "simple",
+    0.5
+   ],
+   "title": "Repaint (mouth)"
+  },
+  {
+   "id": 29,
+   "type": "VAEDecode",
+   "pos": [
+    2398,
+    2354
+   ],
+   "size": [
+    320,
+    104
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 43
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 44
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      46
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 30,
+   "type": "T2VN_RegionPaste",
+   "pos": [
+    2778,
+    2354
+   ],
+   "size": [
+    340,
+    190
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "original",
+     "type": "IMAGE",
+     "link": 45
+    },
+    {
+     "name": "edited",
+     "type": "IMAGE",
+     "link": 46
+    },
+    {
+     "name": "region_info",
+     "type": "T2VN_REGION",
+     "link": 47
+    },
+    {
+     "name": "only_changes",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "only_changes"
+     }
+    },
+    {
+     "name": "change_threshold",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "change_threshold"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      50
+     ]
+    },
+    {
+     "name": "blend_mask",
+     "type": "MASK",
+     "links": [
+      51
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_RegionPaste"
+   },
+   "widgets_values": [
+    false,
+    0.1
+   ],
+   "title": "Region paste (mouth)"
+  },
+  {
+   "id": 31,
+   "type": "T2VN_SceneRender",
+   "pos": [
+    40,
+    4148
+   ],
+   "size": [
+    431,
+    274
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "html_path",
+     "type": "STRING",
+     "link": 52
+    },
+    {
+     "name": "format",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "format"
+     }
+    },
+    {
+     "name": "seconds",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "seconds"
+     }
+    },
+    {
+     "name": "fps",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "fps"
+     }
+    },
+    {
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "browser_path",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "browser_path"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "output_path",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_SceneRender"
+   },
+   "widgets_values": [
+    "mp4",
+    12.0,
+    30,
+    1920,
+    1080,
+    ""
+   ],
+   "title": "Output MP4 video, seamless loop (muted)"
+  },
+  {
+   "id": 32,
+   "type": "T2VN_SceneRender",
+   "pos": [
+    531,
+    4148
+   ],
+   "size": [
+    380,
+    274
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "html_path",
+     "type": "STRING",
+     "link": 53
+    },
+    {
+     "name": "format",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "format"
+     }
+    },
+    {
+     "name": "seconds",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "seconds"
+     }
+    },
+    {
+     "name": "fps",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "fps"
+     }
+    },
+    {
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "browser_path",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "browser_path"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "output_path",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_SceneRender"
+   },
+   "widgets_values": [
+    "gif",
+    12.0,
+    30,
+    1920,
+    1080,
+    ""
+   ],
+   "title": "Output GIF, seamless loop (muted)"
+  },
+  {
+   "id": 33,
+   "type": "T2VN_SceneRender",
+   "pos": [
+    971,
+    4148
+   ],
+   "size": [
+    340,
+    274
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "html_path",
+     "type": "STRING",
+     "link": 54
+    },
+    {
+     "name": "format",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "format"
+     }
+    },
+    {
+     "name": "seconds",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "seconds"
+     }
+    },
+    {
+     "name": "fps",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "fps"
+     }
+    },
+    {
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "browser_path",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "browser_path"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "output_path",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_SceneRender"
+   },
+   "widgets_values": [
+    "still",
+    12.0,
+    30,
+    1920,
+    1080,
+    ""
+   ],
+   "title": "Output a single PNG (muted)"
+  },
+  {
+   "id": 34,
+   "type": "T2VN_SceneExportWE",
+   "pos": [
+    1371,
+    4148
+   ],
+   "size": [
+    431,
+    168
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "html_path",
+     "type": "STRING",
+     "link": 55
+    },
+    {
+     "name": "title",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "title"
+     }
+    },
+    {
+     "name": "preview",
+     "type": "IMAGE",
+     "link": 56,
+     "shape": 7
+    },
+    {
+     "name": "projects_dir",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "projects_dir"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "wallpaper_engine_dir",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "T2VN_SceneExportWE"
+   },
+   "widgets_values": [
+    "Single-image Animated Scene (auto face detection)",
+    ""
+   ],
+   "title": "Export Wallpaper Engine project (muted)"
+  },
+  {
+   "id": 35,
+   "type": "Note",
+   "pos": [
+    40,
+    86
+   ],
+   "size": [
+    560,
+    790
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "Note"
+   },
+   "widgets_values": [
+    "[Single-image animated scene (eyes & mouth found automatically, no painting)] An existing picture → person mask + depth (automatic) → face detection finds the eyes and mouth → repaint closed eyes / open mouth → animated-scene HTML.\n1. Copy the picture to ComfyUI/input and pick it in the \"Finished image\" node.\n2. The first run needs the face-box model (about 45 MB): auto_download on the \"Face detect\" node is on by default and saves it to ComfyUI/models/anime_face/model.onnx; you can also place it there yourself. It needs onnxruntime (pip install onnxruntime).\n3. The eyes and mouth are estimated from the face box using typical anime-face proportions, so they are approximate. Check the \"eyes position preview\": if the white area covers the eyes, you are fine; if it is off (strongly turned or tiny faces), use public_single_scene_faces (hand-painted masks) instead.\n• With several faces the largest one is used; set which to \"all faces\" to process every face. If no face is found, lower the threshold.\n• To bring WD14 image tags into the graph, install a WD14 tagger node separately (for example ComfyUI-WD14-Tagger); this pack does not include one.\n• Only the HTML is written by default; MP4, GIF, single PNG and Wallpaper Engine are at the bottom, all muted.\n\n[Required files]\n• diffusion_models/anima-preview.safetensors (Anima — pick your own Anima checkpoint in the node)\n• text_encoders/qwen_3_06b_base.safetensors (type: lumina2)\n• vae/qwen_image_vae.safetensors\n• Manga-Screentone: https://github.com/yamasoo/ComfyUI-Manga-Screentone"
+   ],
+   "title": "Notes"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   4,
+   0,
+   "MODEL"
+  ],
+  [
+   2,
+   2,
+   0,
+   5,
+   0,
+   "CLIP"
+  ],
+  [
+   3,
+   6,
+   0,
+   7,
+   0,
+   "IMAGE"
+  ],
+  [
+   4,
+   6,
+   0,
+   8,
+   0,
+   "IMAGE"
+  ],
+  [
+   5,
+   8,
+   0,
+   9,
+   0,
+   "MASK"
+  ],
+  [
+   6,
+   6,
+   0,
+   11,
+   0,
+   "IMAGE"
+  ],
+  [
+   7,
+   9,
+   0,
+   11,
+   2,
+   "IMAGE"
+  ],
+  [
+   8,
+   6,
+   0,
+   12,
+   0,
+   "IMAGE"
+  ],
+  [
+   9,
+   10,
+   0,
+   12,
+   1,
+   "T2VN_CONFIG"
+  ],
+  [
+   10,
+   7,
+   0,
+   12,
+   3,
+   "MASK"
+  ],
+  [
+   11,
+   11,
+   0,
+   12,
+   4,
+   "IMAGE"
+  ],
+  [
+   12,
+   12,
+   0,
+   13,
+   0,
+   "STRING"
+  ],
+  [
+   13,
+   6,
+   0,
+   14,
+   0,
+   "IMAGE"
+  ],
+  [
+   14,
+   14,
+   1,
+   15,
+   0,
+   "MASK"
+  ],
+  [
+   15,
+   6,
+   0,
+   16,
+   0,
+   "IMAGE"
+  ],
+  [
+   16,
+   14,
+   1,
+   16,
+   1,
+   "MASK"
+  ],
+  [
+   17,
+   16,
+   0,
+   17,
+   0,
+   "IMAGE"
+  ],
+  [
+   18,
+   3,
+   0,
+   17,
+   1,
+   "VAE"
+  ],
+  [
+   19,
+   17,
+   0,
+   18,
+   0,
+   "LATENT"
+  ],
+  [
+   20,
+   16,
+   1,
+   18,
+   1,
+   "MASK"
+  ],
+  [
+   21,
+   2,
+   0,
+   19,
+   0,
+   "CLIP"
+  ],
+  [
+   22,
+   4,
+   0,
+   20,
+   0,
+   "MODEL"
+  ],
+  [
+   23,
+   19,
+   0,
+   20,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   24,
+   5,
+   0,
+   20,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   25,
+   18,
+   0,
+   20,
+   3,
+   "LATENT"
+  ],
+  [
+   26,
+   20,
+   0,
+   21,
+   0,
+   "LATENT"
+  ],
+  [
+   27,
+   3,
+   0,
+   21,
+   1,
+   "VAE"
+  ],
+  [
+   28,
+   6,
+   0,
+   22,
+   0,
+   "IMAGE"
+  ],
+  [
+   29,
+   21,
+   0,
+   22,
+   1,
+   "IMAGE"
+  ],
+  [
+   30,
+   16,
+   2,
+   22,
+   2,
+   "T2VN_REGION"
+  ],
+  [
+   31,
+   6,
+   0,
+   23,
+   0,
+   "IMAGE"
+  ],
+  [
+   32,
+   14,
+   2,
+   23,
+   1,
+   "MASK"
+  ],
+  [
+   33,
+   23,
+   0,
+   24,
+   0,
+   "IMAGE"
+  ],
+  [
+   34,
+   3,
+   0,
+   24,
+   1,
+   "VAE"
+  ],
+  [
+   35,
+   24,
+   0,
+   25,
+   0,
+   "LATENT"
+  ],
+  [
+   36,
+   23,
+   1,
+   25,
+   1,
+   "MASK"
+  ],
+  [
+   37,
+   2,
+   0,
+   26,
+   0,
+   "CLIP"
+  ],
+  [
+   38,
+   2,
+   0,
+   27,
+   0,
+   "CLIP"
+  ],
+  [
+   39,
+   4,
+   0,
+   28,
+   0,
+   "MODEL"
+  ],
+  [
+   40,
+   26,
+   0,
+   28,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   41,
+   27,
+   0,
+   28,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   42,
+   25,
+   0,
+   28,
+   3,
+   "LATENT"
+  ],
+  [
+   43,
+   28,
+   0,
+   29,
+   0,
+   "LATENT"
+  ],
+  [
+   44,
+   3,
+   0,
+   29,
+   1,
+   "VAE"
+  ],
+  [
+   45,
+   6,
+   0,
+   30,
+   0,
+   "IMAGE"
+  ],
+  [
+   46,
+   29,
+   0,
+   30,
+   1,
+   "IMAGE"
+  ],
+  [
+   47,
+   23,
+   2,
+   30,
+   2,
+   "T2VN_REGION"
+  ],
+  [
+   48,
+   22,
+   0,
+   12,
+   10,
+   "IMAGE"
+  ],
+  [
+   49,
+   22,
+   1,
+   12,
+   11,
+   "MASK"
+  ],
+  [
+   50,
+   30,
+   0,
+   12,
+   12,
+   "IMAGE"
+  ],
+  [
+   51,
+   30,
+   1,
+   12,
+   13,
+   "MASK"
+  ],
+  [
+   52,
+   12,
+   0,
+   31,
+   0,
+   "STRING"
+  ],
+  [
+   53,
+   12,
+   0,
+   32,
+   0,
+   "STRING"
+  ],
+  [
+   54,
+   12,
+   0,
+   33,
+   0,
+   "STRING"
+  ],
+  [
+   55,
+   12,
+   0,
+   34,
+   0,
+   "STRING"
+  ],
+  [
+   56,
+   6,
+   0,
+   34,
+   2,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "Notes",
+   "bounding": [
+    0,
+    0,
+    640,
+    916
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "1 Finished image → person mask / depth (automatic) → scene build",
+   "bounding": [
+    0,
+    1006,
+    2760,
+    658
+   ],
+   "color": "#a1309b",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3 Face detection → eyes / mouth → region repaint",
+   "bounding": [
+    0,
+    1754,
+    3158,
+    1384
+   ],
+   "color": "#88A",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "4 Model for repainting",
+   "bounding": [
+    0,
+    3228,
+    880,
+    744
+   ],
+   "color": "#6a8f4e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "Other outputs (all muted by default — select and press Ctrl+M to enable)",
+   "bounding": [
+    0,
+    4062,
+    1842,
+    400
+   ],
+   "color": "#b58b2a",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "title": "public_single_scene_faces_auto"
+ },
+ "version": 0.4
+}

@@ -27,6 +27,7 @@ Every workflow ships in three languages: no suffix = English, `_zh-TW` = 繁體�
 | `public_whole_image_auto` | Generates **one picture** (character + scene) → person mask + depth → animated scene. Fully automatic; the character layer only breathes and sways slightly. |
 | `public_whole_image_manual` | Starts from **an existing picture** and four **hand-painted masks** (hair, eyes, mouth, clothes; clothes muted by default) → hair / clothes sway, blinking and talking. |
 | `public_single_scene_faces` | Starts from **an existing picture**: person mask + depth are **automatic**; you only brush the **eyes and mouth** (slanted or irregular is fine, no rotating) and closed-eye / open-mouth layers are repainted → single-image animated scene. |
+| `public_single_scene_faces_auto` | Same, but you **do not even paint the eyes and mouth**: the face-detect node finds them (approximate; if it is off, use the hand-painted workflow above). |
 | `public_region_diff` | Brush any small area on a picture → **repaint only that area** → diff image (whole picture) + RGBA layer. For expression diffs and small object swaps. |
 | `public_subject_cutout` | Cuts the **subject / weapon / foe** into transparent RGBA cutouts and fills the background. For action scenes where the background stays still and the subject moves alone. |
 
@@ -43,7 +44,8 @@ All extra outputs (MP4, GIF, single PNG, Wallpaper Engine project) are in the la
 
 | Node | What it does |
 |---|---|
-| Scene Config | Preset (particles), mood, wind level, sun position. |
+| Scene Config | Preset (particles), mood, wind level, sun position, **layout (full view / fill)**: tall pictures default to full view, with the sides filled by a blurred copy of the picture instead of being cropped. |
+| Face Detect (anime) | Finds faces and outputs face, eyes, mouth and cheeks masks (eyes and mouth are estimated from the face box by proportion). Needs `onnxruntime` and a face-box model (`ComfyUI/models/anime_face/model.onnx`, about 45 MB; tick `auto_download`). For image tags (WD14) install a WD14 tagger node separately; none is bundled. |
 | Scene Maps | Depth / water / sky maps from a background (connect a depth image for good results). |
 | Scene Build (Whole Image) | One picture (character + scene). Optional person mask → character layer; motion mask → only hair / clothes sway; eye / mouth layers → blink / talk. `motion_strength` and `root_fix_percent` tune the sway. |
 | Scene Build (Background + Character) | A separate transparent character on a background. |

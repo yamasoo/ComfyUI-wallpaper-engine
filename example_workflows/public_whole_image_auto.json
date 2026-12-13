@@ -1,5 +1,5 @@
 {
- "id": "c70d2909-d716-4f44-b74f-9d58badc42aa",
+ "id": "156e96e9-0e4f-43e0-aa6f-ea281644014c",
  "revision": 0,
  "last_node_id": 23,
  "last_link_id": 26,
@@ -762,7 +762,7 @@
    ],
    "size": [
     397,
-    274
+    306
    ],
    "flags": {},
    "order": 0,
@@ -815,6 +815,14 @@
      "widget": {
       "name": "export_wallpaper_engine"
      }
+    },
+    {
+     "name": "fit_mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "fit_mode"
+     }
     }
    ],
    "outputs": [
@@ -835,7 +843,8 @@
     -1,
     0.9,
     0.05,
-    false
+    false,
+    "自動（直圖完整顯示、橫圖填滿） | auto"
    ],
    "title": "Scene config (preset / mood / wind)"
   },
@@ -844,7 +853,7 @@
    "type": "T2VN_SceneMaps",
    "pos": [
     843,
-    2762
+    2794
    ],
    "size": [
     340,
@@ -1091,7 +1100,7 @@
    "type": "T2VN_SceneRender",
    "pos": [
     40,
-    3114
+    3146
    ],
    "size": [
     431,
@@ -1181,7 +1190,7 @@
    "type": "T2VN_SceneRender",
    "pos": [
     531,
-    3114
+    3146
    ],
    "size": [
     380,
@@ -1271,7 +1280,7 @@
    "type": "T2VN_SceneRender",
    "pos": [
     971,
-    3114
+    3146
    ],
    "size": [
     340,
@@ -1361,7 +1370,7 @@
    "type": "T2VN_SceneExportWE",
    "pos": [
     1371,
-    3114
+    3146
    ],
    "size": [
     431,
@@ -1685,7 +1694,7 @@
     0,
     2076,
     2186,
-    862
+    894
    ],
    "color": "#88A",
    "font_size": 24,
@@ -1696,7 +1705,7 @@
    "title": "Other outputs (all muted by default — select and press Ctrl+M to enable)",
    "bounding": [
     0,
-    3028,
+    3060,
     1842,
     400
    ],

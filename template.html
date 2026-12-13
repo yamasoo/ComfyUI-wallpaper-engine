@@ -104,6 +104,7 @@ const state = {
   preset: "clear", mood: "day", wind: 1, density: 1,
   mix: {}, par: 1, bloom: 0.5, rays: 0.7, mist: 0.9,
   breathe: true, blink: true, talk: false, auto: true, windFx: true, water: true,
+  fitMode: P.get("fit") || (CFG.defaults && CFG.defaults.fit_mode) || (BG_ASPECT < 1.0 ? "fit" : "cover"),
 };
 const d0 = CFG.defaults || {};
 function setPreset(k) {
@@ -127,6 +128,7 @@ function buildUI() {
   <h1>動態場景 <span id="fps" style="float:right;font-weight:400;color:#9aa0aa"></span></h1>
   <label><span>預設</span><select id="preset">${opt(PRESETS, state.preset)}</select></label>
   <label><span>氣氛</span><select id="mood">${opt(MOODS, state.mood)}</select></label>
+  <label><span>版面</span><select id="fitMode"><option value="fit"${state.fitMode === "fit" ? " selected" : ""}>完整顯示（直圖不裁切）</option><option value="cover"${state.fitMode === "cover" ? " selected" : ""}>填滿畫面</option></select></label>
   <label><span>風力</span><input id="wind" type="range" min="0" max="5" step="1" value="${state.wind}"><b id="windN" style="width:34px;text-align:right"></b></label>
   <div class="row" id="ptypes">${ORDER.map((k) => `<label><input type="checkbox" data-p="${k}">${TYPES[k].name}</label>`).join("")}</div>
   <label><span>粒子量</span><input id="density" type="range" min="0" max="2" step="0.05" value="${state.density}"></label>
@@ -150,6 +152,7 @@ function buildUI() {
   if ($("charx")) $("charx").addEventListener("input", (e) => { STAGE.feetX = parseFloat(e.target.value); });
   $("preset").addEventListener("change", (e) => setPreset(e.target.value));
   $("mood").addEventListener("change", (e) => { state.mood = e.target.value; });
+  $("fitMode").addEventListener("change", (e) => { state.fitMode = e.target.value; resize(); });
   panel.querySelectorAll("[data-p]").forEach((el) => el.addEventListener("change", () => { state.mix[el.dataset.p] = el.checked ? 1 : 0; }));
   $("shot").onclick = () => { wantShot = true; };
   $("rec").onclick = toggleRecord;
@@ -270,12 +273,23 @@ void main(){
 
 const progs = {
   bg: program(quadVS, H + SHARED + `in vec2 vUv; out vec4 o;
-uniform sampler2D uBg,uMaps; uniform vec2 uCover,uCam; uniform float uT,uPar,uWater,uSky,uSway,uSat; uniform vec3 uET;
+uniform sampler2D uBg,uMaps; uniform vec2 uCover,uCam; uniform float uT,uPar,uWater,uSky,uSway,uSat,uFit; uniform vec3 uET;
 void main(){
   vec2 b=(vUv-0.5)*uCover+0.5;
+  if(uFit>0.5 && (b.x<0.||b.x>1.||b.y<0.||b.y>1.)){
+    vec2 bgCov=vec2(1./max(1.,uCover.x),1./max(1.,uCover.y));
+    vec2 s=clamp((vUv-0.5)*bgCov+0.5,0.04,0.96);
+    vec3 bg=texture(uBg,s).rgb*0.20;
+    bg+=(texture(uBg,clamp(s+vec2(0.028,0.),0.01,0.99)).rgb+texture(uBg,clamp(s-vec2(0.028,0.),0.01,0.99)).rgb+
+         texture(uBg,clamp(s+vec2(0.,0.028),0.01,0.99)).rgb+texture(uBg,clamp(s-vec2(0.,0.028),0.01,0.99)).rgb)*0.12;
+    bg+=(texture(uBg,clamp(s+vec2(0.056,0.056),0.01,0.99)).rgb+texture(uBg,clamp(s-vec2(0.056,0.056),0.01,0.99)).rgb+
+         texture(uBg,clamp(s+vec2(0.056,-0.056),0.01,0.99)).rgb+texture(uBg,clamp(s+vec2(-0.056,0.056),0.01,0.99)).rgb)*0.08;
+    float ef=1.-0.45*smoothstep(0.25,0.95,length(vUv-0.5));
+    o=vec4(grade(bg,uET*0.28*ef,uSat*0.65),1.); return;
+  }
   vec3 m=texture(uMaps,b).rgb;
   float d=m.r;
-  vec2 uv=(b-0.5)/${ZOOM.toFixed(3)}+0.5;
+  vec2 uv=uFit>0.5 ? b : (b-0.5)/${ZOOM.toFixed(3)}+0.5;
   uv+=uCam*(d-0.35)*0.018*uPar;
   uv.x+=uSway*0.0011*(0.4+d)*sin(uT*qw(0.8)+b.y*5.+b.x*3.)*(1.-b.y*0.8);
   uv.x+=uSky*m.b*0.006*sin(uT*qw(0.12)+b.y*3.+b.x*2.);
@@ -514,7 +528,11 @@ function resize() {
   W = Math.min(Math.round(innerWidth * dpr), 2560); H2 = Math.round(W * innerHeight / innerWidth);
   canvas.width = W; canvas.height = H2;
   const sa = W / H2;
-  cover = sa > BG_ASPECT ? [1, BG_ASPECT / sa] : [sa / BG_ASPECT, 1];
+  if (state.fitMode === "fit") {
+    cover = sa > BG_ASPECT ? [sa / BG_ASPECT, 1] : [1, BG_ASPECT / sa];
+  } else {
+    cover = sa > BG_ASPECT ? [1, BG_ASPECT / sa] : [sa / BG_ASPECT, 1];
+  }
   targets = { scene: makeTarget(W, H2), a: makeTarget(Math.max(2, W >> 2), Math.max(2, H2 >> 2)), b: makeTarget(Math.max(2, W >> 2), Math.max(2, H2 >> 2)) };
 }
 addEventListener("resize", resize);
@@ -533,7 +551,7 @@ function render(t, ctx) {
   bindTex(0, tex.bg); bindTex(1, tex.maps); gl.uniform1i(u.uBg, 0); gl.uniform1i(u.uMaps, 1);
   gl.uniform2f(u.uCover, cover[0], cover[1]); gl.uniform2f(u.uCam, cam.x, cam.y);
   gl.uniform1f(u.uT, uT); gl.uniform1f(u.uPar, par); gl.uniform1f(u.uWater, water); gl.uniform1f(u.uSky, water);
-  gl.uniform1f(u.uSway, Math.min(ctx.ws, 3.2) * ctx.gust); gl.uniform1f(u.uSat, M.sat); gl.uniform3f(u.uET, ctx.et[0], ctx.et[1], ctx.et[2]);
+  gl.uniform1f(u.uSway, Math.min(ctx.ws, 3.2) * ctx.gust); gl.uniform1f(u.uSat, M.sat); gl.uniform1f(u.uFit, state.fitMode === "fit" ? 1 : 0); gl.uniform3f(u.uET, ctx.et[0], ctx.et[1], ctx.et[2]);
   drawQuad();
   gl.enable(gl.BLEND);
 
@@ -565,7 +583,7 @@ function render(t, ctx) {
     const stage = (prog, ox, oy, sx, sy, br, sw) => {
       const s = use(prog);
       gl.uniform2f(s.uCover, cover[0], cover[1]); gl.uniform2f(s.uOrigin, ox, oy); gl.uniform2f(s.uSize, sx, sy); gl.uniform2f(s.uShift, sh[0], sh[1]);
-      gl.uniform1f(s.uFeetY, fy); gl.uniform1f(s.uBreath, br); gl.uniform1f(s.uSway, sw); gl.uniform1f(s.uZoom, ZOOM); return s;
+      gl.uniform1f(s.uFeetY, fy); gl.uniform1f(s.uBreath, br); gl.uniform1f(s.uSway, sw); gl.uniform1f(s.uZoom, state.fitMode === "fit" ? 1.0 : ZOOM); return s;
     };
     const flat = (STAGE.pose === "lie" || STAGE.pose === "recline") ? 0.5 : 1;                 // 躺臥的接地影子要扁
     let s;

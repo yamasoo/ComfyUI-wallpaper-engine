@@ -1,5 +1,5 @@
 {
- "id": "363169e5-408f-4b4b-bbdb-9f8b209bdf11",
+ "id": "82faf27d-0027-4daf-9772-9e979e913db0",
  "revision": 0,
  "last_node_id": 35,
  "last_link_id": 54,
@@ -9,7 +9,7 @@
    "type": "UNETLoader",
    "pos": [
     40,
-    3154
+    3186
    ],
    "size": [
     320,
@@ -58,7 +58,7 @@
    "type": "CLIPLoader",
    "pos": [
     40,
-    3390
+    3422
    ],
    "size": [
     320,
@@ -119,7 +119,7 @@
    "type": "VAELoader",
    "pos": [
     40,
-    3658
+    3690
    ],
    "size": [
     320,
@@ -162,7 +162,7 @@
    "type": "ModelSamplingAuraFlow",
    "pos": [
     420,
-    3154
+    3186
    ],
    "size": [
     320,
@@ -208,7 +208,7 @@
    "type": "CLIPTextEncode",
    "pos": [
     420,
-    3358
+    3390
    ],
    "size": [
     420,
@@ -466,7 +466,7 @@
    ],
    "size": [
     340,
-    274
+    306
    ],
    "flags": {},
    "order": 0,
@@ -519,6 +519,14 @@
      "widget": {
       "name": "export_wallpaper_engine"
      }
+    },
+    {
+     "name": "fit_mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "fit_mode"
+     }
     }
    ],
    "outputs": [
@@ -539,7 +547,8 @@
     -1,
     0.9,
     0.05,
-    false
+    false,
+    "自動（直圖完整顯示、橫圖填滿） | auto"
    ],
    "title": "場景設定（預設／氣氛／風）"
   },
@@ -548,7 +557,7 @@
    "type": "T2VN_SceneMaps",
    "pos": [
     1235,
-    1312
+    1344
    ],
    "size": [
     340,
@@ -795,7 +804,7 @@
    "type": "LoadImage",
    "pos": [
     40,
-    1664
+    1696
    ],
    "size": [
     340,
@@ -850,7 +859,7 @@
    "type": "LoadImage",
    "pos": [
     40,
-    2194
+    2226
    ],
    "size": [
     340,
@@ -905,7 +914,7 @@
    "type": "T2VN_RegionCrop",
    "pos": [
     440,
-    1664
+    1696
    ],
    "size": [
     340,
@@ -999,7 +1008,7 @@
    "type": "VAEEncode",
    "pos": [
     840,
-    1664
+    1696
    ],
    "size": [
     320,
@@ -1038,7 +1047,7 @@
    "type": "SetLatentNoiseMask",
    "pos": [
     1220,
-    1664
+    1696
    ],
    "size": [
     320,
@@ -1077,7 +1086,7 @@
    "type": "CLIPTextEncode",
    "pos": [
     1220,
-    1858
+    1890
    ],
    "size": [
     420,
@@ -1123,7 +1132,7 @@
    "type": "KSampler",
    "pos": [
     1700,
-    1664
+    1696
    ],
    "size": [
     330,
@@ -1230,7 +1239,7 @@
    "type": "VAEDecode",
    "pos": [
     2090,
-    1664
+    1696
    ],
    "size": [
     320,
@@ -1269,7 +1278,7 @@
    "type": "T2VN_RegionPaste",
    "pos": [
     2470,
-    1664
+    1696
    ],
    "size": [
     340,
@@ -1341,7 +1350,7 @@
    "type": "T2VN_RegionCrop",
    "pos": [
     440,
-    2194
+    2226
    ],
    "size": [
     340,
@@ -1435,7 +1444,7 @@
    "type": "VAEEncode",
    "pos": [
     840,
-    2194
+    2226
    ],
    "size": [
     320,
@@ -1474,7 +1483,7 @@
    "type": "SetLatentNoiseMask",
    "pos": [
     1220,
-    2194
+    2226
    ],
    "size": [
     320,
@@ -1513,7 +1522,7 @@
    "type": "CLIPTextEncode",
    "pos": [
     1220,
-    2388
+    2420
    ],
    "size": [
     420,
@@ -1559,7 +1568,7 @@
    "type": "CLIPTextEncode",
    "pos": [
     1220,
-    2708
+    2740
    ],
    "size": [
     420,
@@ -1605,7 +1614,7 @@
    "type": "KSampler",
    "pos": [
     1700,
-    2194
+    2226
    ],
    "size": [
     330,
@@ -1712,7 +1721,7 @@
    "type": "VAEDecode",
    "pos": [
     2090,
-    2194
+    2226
    ],
    "size": [
     320,
@@ -1751,7 +1760,7 @@
    "type": "T2VN_RegionPaste",
    "pos": [
     2470,
-    2194
+    2226
    ],
    "size": [
     340,
@@ -1823,7 +1832,7 @@
    "type": "T2VN_SceneRender",
    "pos": [
     40,
-    3988
+    4020
    ],
    "size": [
     352,
@@ -1913,7 +1922,7 @@
    "type": "T2VN_SceneRender",
    "pos": [
     452,
-    3988
+    4020
    ],
    "size": [
     352,
@@ -2003,7 +2012,7 @@
    "type": "T2VN_SceneRender",
    "pos": [
     864,
-    3988
+    4020
    ],
    "size": [
     340,
@@ -2093,7 +2102,7 @@
    "type": "T2VN_SceneExportWE",
    "pos": [
     1264,
-    3988
+    4020
    ],
    "size": [
     373,
@@ -2628,7 +2637,7 @@
     0,
     862,
     2495,
-    626
+    658
    ],
    "color": "#a1309b",
    "font_size": 24,
@@ -2639,7 +2648,7 @@
    "title": "3 手塗眼睛／嘴 → 區域重繪",
    "bounding": [
     0,
-    1578,
+    1610,
     2850,
     1400
    ],
@@ -2652,7 +2661,7 @@
    "title": "4 重繪用模型",
    "bounding": [
     0,
-    3068,
+    3100,
     880,
     744
    ],
@@ -2665,7 +2674,7 @@
    "title": "其他輸出（預設全部靜音，要用時選取後按 Ctrl+M 解除）",
    "bounding": [
     0,
-    3902,
+    3934,
     1677,
     400
    ],

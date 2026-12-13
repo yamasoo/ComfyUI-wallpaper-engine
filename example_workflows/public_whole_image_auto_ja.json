@@ -1,5 +1,5 @@
 {
- "id": "82284471-e1ae-432a-a762-6045364e901c",
+ "id": "867ac7e0-7142-43fb-903b-dab75af5a75c",
  "revision": 0,
  "last_node_id": 23,
  "last_link_id": 26,
@@ -762,7 +762,7 @@
    ],
    "size": [
     370,
-    274
+    306
    ],
    "flags": {},
    "order": 0,
@@ -815,6 +815,14 @@
      "widget": {
       "name": "export_wallpaper_engine"
      }
+    },
+    {
+     "name": "fit_mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "fit_mode"
+     }
     }
    ],
    "outputs": [
@@ -835,7 +843,8 @@
     -1,
     0.9,
     0.05,
-    false
+    false,
+    "自動（直圖完整顯示、橫圖填滿） | auto"
    ],
    "title": "シーン設定（プリセット／ムード／風）"
   },
@@ -844,7 +853,7 @@
    "type": "T2VN_SceneMaps",
    "pos": [
     835,
-    2762
+    2794
    ],
    "size": [
     340,
@@ -1091,7 +1100,7 @@
    "type": "T2VN_SceneRender",
    "pos": [
     40,
-    3114
+    3146
    ],
    "size": [
     434,
@@ -1181,7 +1190,7 @@
    "type": "T2VN_SceneRender",
    "pos": [
     534,
-    3114
+    3146
    ],
    "size": [
     449,
@@ -1271,7 +1280,7 @@
    "type": "T2VN_SceneRender",
    "pos": [
     1043,
-    3114
+    3146
    ],
    "size": [
     340,
@@ -1361,7 +1370,7 @@
    "type": "T2VN_SceneExportWE",
    "pos": [
     1443,
-    3114
+    3146
    ],
    "size": [
     469,
@@ -1685,7 +1694,7 @@
     0,
     2076,
     2125,
-    862
+    894
    ],
    "color": "#88A",
    "font_size": 24,
@@ -1696,7 +1705,7 @@
    "title": "その他の出力（すべて既定でミュート。使うときは選択して Ctrl+M で解除）",
    "bounding": [
     0,
-    3028,
+    3060,
     1952,
     400
    ],

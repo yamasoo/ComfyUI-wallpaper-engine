@@ -1,5 +1,5 @@
 {
- "id": "b7ed32d8-bf1a-49b5-8985-4205c29657fc",
+ "id": "ff2c0b8c-3ae2-4292-917c-b618858caf4a",
  "revision": 0,
  "last_node_id": 23,
  "last_link_id": 26,
@@ -762,7 +762,7 @@
    ],
    "size": [
     340,
-    274
+    306
    ],
    "flags": {},
    "order": 0,
@@ -815,6 +815,14 @@
      "widget": {
       "name": "export_wallpaper_engine"
      }
+    },
+    {
+     "name": "fit_mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "fit_mode"
+     }
     }
    ],
    "outputs": [
@@ -835,7 +843,8 @@
     -1,
     0.9,
     0.05,
-    false
+    false,
+    "自動（直圖完整顯示、橫圖填滿） | auto"
    ],
    "title": "場景設定（預設／氣氛／風）"
   },
@@ -844,7 +853,7 @@
    "type": "T2VN_SceneMaps",
    "pos": [
     835,
-    2666
+    2698
    ],
    "size": [
     340,
@@ -1091,7 +1100,7 @@
    "type": "T2VN_SceneRender",
    "pos": [
     40,
-    3018
+    3050
    ],
    "size": [
     352,
@@ -1181,7 +1190,7 @@
    "type": "T2VN_SceneRender",
    "pos": [
     452,
-    3018
+    3050
    ],
    "size": [
     352,
@@ -1271,7 +1280,7 @@
    "type": "T2VN_SceneRender",
    "pos": [
     864,
-    3018
+    3050
    ],
    "size": [
     340,
@@ -1361,7 +1370,7 @@
    "type": "T2VN_SceneExportWE",
    "pos": [
     1264,
-    3018
+    3050
    ],
    "size": [
     373,
@@ -1685,7 +1694,7 @@
     0,
     1980,
     2095,
-    862
+    894
    ],
    "color": "#88A",
    "font_size": 24,
@@ -1696,7 +1705,7 @@
    "title": "其他輸出（預設全部靜音，要用時選取後按 Ctrl+M 解除）",
    "bounding": [
     0,
-    2932,
+    2964,
     1677,
     400
    ],

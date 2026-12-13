@@ -9,6 +9,7 @@ import numpy as np
 from PIL import Image
 
 from . import scene_core
+from .detect_nodes import T2VNFaceDetect
 
 CATEGORY = "t2vn/scene"
 
@@ -131,11 +132,17 @@ class T2VNSceneBuild:
                          maps, character, character_mask, lab_folder, clean_character)
 
 
+FIT_MODES = ["自動（直圖完整顯示、橫圖填滿） | auto", "完整顯示（直圖不裁切） | fit", "填滿畫面（可能裁切） | cover"]
+
+
 def _assemble(background, name, preset, mood, wind_level, sun, stage, pose_id, export_wallpaper_engine, maps, character, character_mask,
-              lab_folder, clean_character, whole=False, preview=None, motion=None, eyes_layer=None, mouth_layer=None, motion_amp=1.0):
+              lab_folder, clean_character, whole=False, preview=None, motion=None, eyes_layer=None, mouth_layer=None, motion_amp=1.0, fit_mode="auto"):
     safe = scene_core.safe_name(name)
     preset_id = preset.split("|")[-1].strip()
     defaults = {"preset": preset_id}
+    fit = str(fit_mode or "auto").split("|")[-1].strip()
+    if fit in ("fit", "cover"):                    # auto＝不寫，網頁依圖片方向決定（直圖 fit、橫圖 cover）
+        defaults["fit_mode"] = fit
     if not mood.startswith("依預設"):
         defaults["mood"] = mood.split("|")[-1].strip()
     if wind_level >= 0:
@@ -231,6 +238,7 @@ class T2VNSceneConfig:
             "sun_x": ("FLOAT", {"default": 0.9, "min": 0.0, "max": 1.0, "step": 0.01, "tooltip": "光源在畫面的位置"}),
             "sun_y": ("FLOAT", {"default": 0.05, "min": 0.0, "max": 1.0, "step": 0.01}),
             "export_wallpaper_engine": ("BOOLEAN", {"default": True}),
+            "fit_mode": (FIT_MODES, {"default": FIT_MODES[0], "tooltip": "畫面比例和圖片不同時怎麼放：直圖（手機桌布那種）預設完整顯示，兩側用圖片自己模糊補滿；橫圖預設填滿。想固定就選後兩個"}),
         }}
 
     RETURN_TYPES = ("T2VN_CONFIG",)
@@ -238,9 +246,9 @@ class T2VNSceneConfig:
     FUNCTION = "run"
     CATEGORY = CATEGORY
 
-    def run(self, preset, mood, wind_level, sun_x, sun_y, export_wallpaper_engine):
+    def run(self, preset, mood, wind_level, sun_x, sun_y, export_wallpaper_engine, fit_mode=FIT_MODES[0]):
         return ({"preset": preset, "mood": mood, "wind_level": int(wind_level), "sun": (float(sun_x), float(sun_y)),
-                 "export_wallpaper_engine": bool(export_wallpaper_engine)},)
+                 "export_wallpaper_engine": bool(export_wallpaper_engine), "fit_mode": fit_mode},)
 
 
 class T2VNSceneBuildWhole:
@@ -312,7 +320,8 @@ class T2VNSceneBuildWhole:
 
         return _assemble(plate, name, config["preset"], config["mood"], config["wind_level"], config["sun"], {}, "stand",
                          config["export_wallpaper_engine"], maps, char, None, "", False, whole=True, preview=img, motion=motion, motion_amp=motion_strength,
-                         eyes_layer=layer(eyes_image, eye_mask), mouth_layer=layer(mouth_image, mouth_mask))
+                         eyes_layer=layer(eyes_image, eye_mask), mouth_layer=layer(mouth_image, mouth_mask),
+                         fit_mode=config.get("fit_mode", "auto"))
 
 
 class T2VNMotionMask:
@@ -575,8 +584,10 @@ NODE_CLASS_MAPPINGS = {"T2VN_SceneMaps": T2VNSceneMaps, "T2VN_SceneBuild": T2VNS
                       "T2VN_SceneConfig": T2VNSceneConfig, "T2VN_SceneBuildWhole": T2VNSceneBuildWhole,
                       "T2VN_SceneRender": T2VNSceneRender, "T2VN_SceneExportWE": T2VNSceneExportWE,
                       "T2VN_MotionMask": T2VNMotionMask, "T2VN_FaceCrop": T2VNFaceCrop, "T2VN_FacePaste": T2VNFacePaste, "T2VN_MaskRefine": T2VNMaskRefine,
-                      "T2VN_RegionCrop": T2VNRegionCrop, "T2VN_RegionPaste": T2VNRegionPaste, "T2VN_SubjectCutout": T2VNSubjectCutout}
+                      "T2VN_RegionCrop": T2VNRegionCrop, "T2VN_RegionPaste": T2VNRegionPaste, "T2VN_SubjectCutout": T2VNSubjectCutout,
+                      "T2VN_FaceDetect": T2VNFaceDetect}
 NODE_DISPLAY_NAME_MAPPINGS = {"T2VN_SceneMaps": "場景地圖（深度／水面／天空）", "T2VN_SceneBuild": "場景組裝（背景＋角色＋特效 → HTML）", "T2VN_SceneBuildSimple": "場景組裝（簡易：姿勢＋位置）",
                            "T2VN_SceneConfig": "場景設定（預設／氣氛／風）", "T2VN_SceneBuildWhole": "場景組裝（整張圖）", "T2VN_SceneRender": "場景渲染（影片／動圖／圖）", "T2VN_SceneExportWE": "匯出 Wallpaper Engine 專案",
                            "T2VN_MotionMask": "擺動遮罩整理", "T2VN_FaceCrop": "臉部轉正裁切（眼／口重繪用）", "T2VN_FacePaste": "臉部貼回（眼／口）", "T2VN_MaskRefine": "遮罩色彩精修（色彩選取）",
-                           "T2VN_RegionCrop": "區域裁切（局部重繪用）", "T2VN_RegionPaste": "區域貼回（差分圖／眼口）", "T2VN_SubjectCutout": "主體切出（動作戲：主體／武器／對手）"}
+                           "T2VN_RegionCrop": "區域裁切（局部重繪用）", "T2VN_RegionPaste": "區域貼回（差分圖／眼口）", "T2VN_SubjectCutout": "主體切出（動作戲：主體／武器／對手）",
+                           "T2VN_FaceDetect": "臉部偵測（動漫：臉／眼／口／臉頰遮罩）"}
