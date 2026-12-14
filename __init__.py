@@ -7,6 +7,10 @@ from .cinematic_nodes import (
     NODE_DISPLAY_NAME_MAPPINGS as _CINEMATIC_NAMES,
 )
 from .nodes import NODE_CLASS_MAPPINGS as _ALL
+from .region_detect_nodes import (
+    NODE_CLASS_MAPPINGS as _REGION_CLASSES,
+    NODE_DISPLAY_NAME_MAPPINGS as _REGION_NAMES,
+)
 
 PUBLIC = {
     "T2VN_SceneMaps": "Scene Maps / 場景地圖 / シーンマップ",
@@ -29,6 +33,8 @@ NODE_DISPLAY_NAME_MAPPINGS = dict(PUBLIC)
 
 NODE_CLASS_MAPPINGS.update(_CINEMATIC_CLASSES)
 NODE_DISPLAY_NAME_MAPPINGS.update(_CINEMATIC_NAMES)
+NODE_CLASS_MAPPINGS.update(_REGION_CLASSES)
+NODE_DISPLAY_NAME_MAPPINGS.update(_REGION_NAMES)
 
 # 可選的本機擴充掛載點（local_ext/ 已加入 .gitignore，僅在本機存在時自動載入）
 if (Path(__file__).resolve().parent / "local_ext" / "nodes.py").is_file():

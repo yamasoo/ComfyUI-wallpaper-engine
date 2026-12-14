@@ -1,0 +1,967 @@
+{
+  "id": "16fae108-b1ae-4b70-9076-dc3633051104",
+  "revision": 0,
+  "last_node_id": 15,
+  "last_link_id": 20,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Note",
+      "pos": [
+        40,
+        20
+      ],
+      "size": [
+        680,
+        190
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "使用說明（Cinematic Scene Pro 完整版）",
+      "properties": {},
+      "widgets_values": [
+        "【單圖進階演出場景 Pro — 全自動遮罩＋深度＋時間軸】\n1. 在「1. 載入圖片」選一張完成圖（直圖／橫圖皆可，預設 fit_mode=auto 直圖不裁切）。\n2. 自動產出三大控制圖：① 深度圖（2.5D 視差）② 髮衣輪廓擺動遮罩（自動保護臉部）③ 臉部五官＋身體區域＋羽化彈性遮罩與特效錨點。\n3. 右側「選用差分圖／小分鏡」與「MP4／GIF／PNG 渲染」預設為靜音（紫色），需要時選取節點按 Ctrl+M 即可啟用。\n4. 若要加眨眼／說話，可把 BodyRegionDetect 的 eyes_mask / mouth_mask 接給 RegionCrop → 重繪 → RegionPaste 再連進 Pro 節點的 eyes_image + eye_mask。"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 2,
+      "type": "LoadImage",
+      "pos": [
+        40,
+        280
+      ],
+      "size": [
+        340,
+        420
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1,
+            2,
+            3,
+            4,
+            17
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "1. 載入圖片",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ]
+    },
+    {
+      "id": 10,
+      "type": "LoadImage",
+      "pos": [
+        40,
+        740
+      ],
+      "size": [
+        340,
+        320
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 2,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            11
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "選用：差分圖 1（Ctrl+M 啟用）",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ]
+    },
+    {
+      "id": 11,
+      "type": "LoadImage",
+      "pos": [
+        40,
+        1100
+      ],
+      "size": [
+        340,
+        320
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 2,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            12
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "選用：小分鏡圖 Cut-in（Ctrl+M 啟用）",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "T2VN_BodyRegionDetect",
+      "pos": [
+        460,
+        280
+      ],
+      "size": [
+        380,
+        290
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "anchors_json",
+          "type": "STRING",
+          "links": [
+            5
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "elastic_mask",
+          "type": "MASK",
+          "links": [
+            6,
+            13
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "face_mask",
+          "type": "MASK",
+          "links": [
+            9
+          ],
+          "slot_index": 2
+        },
+        {
+          "name": "eyes_mask",
+          "type": "MASK",
+          "links": null,
+          "slot_index": 3
+        },
+        {
+          "name": "mouth_mask",
+          "type": "MASK",
+          "links": null,
+          "slot_index": 4
+        },
+        {
+          "name": "cheeks_mask",
+          "type": "MASK",
+          "links": null,
+          "slot_index": 5
+        },
+        {
+          "name": "chest_mask",
+          "type": "MASK",
+          "links": null,
+          "slot_index": 6
+        },
+        {
+          "name": "hip_mask",
+          "type": "MASK",
+          "links": null,
+          "slot_index": 7
+        },
+        {
+          "name": "focus_mask",
+          "type": "MASK",
+          "links": null,
+          "slot_index": 8
+        },
+        {
+          "name": "matched_preset",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 9
+        }
+      ],
+      "title": "2. 臉部與身體區域偵測（全遮罩＋彈性遮罩）",
+      "properties": {
+        "Node name for S&R": "T2VN_BodyRegionDetect"
+      },
+      "widgets_values": [
+        0.28,
+        0.035,
+        true,
+        false,
+        "",
+        ""
+      ]
+    },
+    {
+      "id": 4,
+      "type": "MangaPersonMask",
+      "pos": [
+        460,
+        620
+      ],
+      "size": [
+        320,
+        100
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            7,
+            20
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "人物遮罩（自動）",
+      "properties": {
+        "Node name for S&R": "MangaPersonMask"
+      },
+      "widgets_values": [
+        "anime_seg/isnetis.onnx",
+        true
+      ]
+    },
+    {
+      "id": 5,
+      "type": "T2VN_MotionMask",
+      "pos": [
+        460,
+        760
+      ],
+      "size": [
+        340,
+        220
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "auto_mask",
+          "type": "MASK",
+          "link": 7
+        },
+        {
+          "name": "paint_mask",
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "skin_mask",
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "protect_mask",
+          "type": "MASK",
+          "link": 9
+        },
+        {
+          "name": "extra_mask",
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "person_mask",
+          "type": "MASK",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "motion_mask",
+          "type": "MASK",
+          "links": [
+            8
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "髮衣擺動遮罩（自動保護臉部）",
+      "properties": {
+        "Node name for S&R": "T2VN_MotionMask"
+      },
+      "widgets_values": [
+        "自動遮罩",
+        0.1,
+        0,
+        8,
+        4.0
+      ]
+    },
+    {
+      "id": 6,
+      "type": "MangaDepthMask",
+      "pos": [
+        460,
+        1020
+      ],
+      "size": [
+        320,
+        100
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            10
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "深度圖（2.5D 視差）",
+      "properties": {
+        "Node name for S&R": "MangaDepthMask"
+      },
+      "widgets_values": [
+        "depth_anything_v2_small/model.onnx",
+        true
+      ]
+    },
+    {
+      "id": 7,
+      "type": "MaskToImage",
+      "pos": [
+        460,
+        1160
+      ],
+      "size": [
+        220,
+        60
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            14
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "深度遮罩轉影像",
+      "properties": {
+        "Node name for S&R": "MaskToImage"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 8,
+      "type": "T2VN_TimelinePreset",
+      "pos": [
+        460,
+        1260
+      ],
+      "size": [
+        380,
+        190
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "timeline_json",
+          "type": "STRING",
+          "links": [
+            15
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "3. 循環時間軸預設（13 組中性曲線）",
+      "properties": {
+        "Node name for S&R": "T2VN_TimelinePreset"
+      },
+      "widgets_values": [
+        "自動漸進循環 | escalate_cycle",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": 9,
+      "type": "T2VN_CinematicScenePro",
+      "pos": [
+        920,
+        280
+      ],
+      "size": [
+        420,
+        560
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 4
+        },
+        {
+          "name": "depth_map",
+          "type": "IMAGE",
+          "link": 14
+        },
+        {
+          "name": "motion_mask",
+          "type": "MASK",
+          "link": 8
+        },
+        {
+          "name": "elastic_mask",
+          "type": "MASK",
+          "link": 6
+        },
+        {
+          "name": "eyes_image",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "eye_mask",
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "mouth_image",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "mouth_mask",
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "diff_image_1",
+          "type": "IMAGE",
+          "link": 11
+        },
+        {
+          "name": "diff_image_2",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "closeup_image",
+          "type": "IMAGE",
+          "link": 12
+        },
+        {
+          "name": "timeline_json",
+          "type": "STRING",
+          "link": 15,
+          "widget": {
+            "name": "timeline_json"
+          }
+        },
+        {
+          "name": "anchors_json",
+          "type": "STRING",
+          "link": 5,
+          "widget": {
+            "name": "anchors_json"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "html_path",
+          "type": "STRING",
+          "links": [
+            16,
+            18,
+            19
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "wallpaper_engine_dir",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "title": "4. 進階演出場景 Pro（HTML / Wallpaper Engine）",
+      "properties": {
+        "Node name for S&R": "T2VN_CinematicScenePro"
+      },
+      "widgets_values": [
+        "cinematic_pro",
+        "原圖無濾鏡 | neutral",
+        "無粒子 | none",
+        "auto",
+        1,
+        90.0,
+        0.014,
+        1.15,
+        0.8,
+        1.0,
+        1.0,
+        false,
+        "差分 1",
+        "差分 2",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": 12,
+      "type": "PreviewAny",
+      "pos": [
+        1420,
+        280
+      ],
+      "size": [
+        400,
+        140
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "HTML 路徑（點開預覽）",
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      }
+    },
+    {
+      "id": 13,
+      "type": "MaskPreview",
+      "pos": [
+        1420,
+        460
+      ],
+      "size": [
+        340,
+        320
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 13
+        }
+      ],
+      "outputs": [],
+      "title": "預覽：羽化彈性遮罩",
+      "properties": {
+        "Node name for S&R": "MaskPreview"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 14,
+      "type": "T2VN_SceneRender",
+      "pos": [
+        1420,
+        840
+      ],
+      "size": [
+        360,
+        210
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "html_path",
+          "type": "STRING",
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output_path",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "匯出無縫循環 MP4（Ctrl+M 啟用）",
+      "properties": {
+        "Node name for S&R": "T2VN_SceneRender"
+      },
+      "widgets_values": [
+        "mp4",
+        12.0,
+        30,
+        1920,
+        1080,
+        ""
+      ]
+    },
+    {
+      "id": 15,
+      "type": "T2VN_SceneExportWE",
+      "pos": [
+        1420,
+        1090
+      ],
+      "size": [
+        360,
+        140
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "html_path",
+          "type": "STRING",
+          "link": 19
+        },
+        {
+          "name": "preview",
+          "type": "IMAGE",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "wallpaper_engine_dir",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "匯出 Wallpaper Engine（Ctrl+M 啟用）",
+      "properties": {
+        "Node name for S&R": "T2VN_SceneExportWE"
+      },
+      "widgets_values": [
+        "Cinematic Scene Pro",
+        ""
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      2,
+      0,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      3,
+      2,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      2,
+      0,
+      9,
+      0,
+      "IMAGE"
+    ],
+    [
+      5,
+      3,
+      0,
+      9,
+      12,
+      "STRING"
+    ],
+    [
+      6,
+      3,
+      1,
+      9,
+      3,
+      "MASK"
+    ],
+    [
+      7,
+      4,
+      0,
+      5,
+      0,
+      "MASK"
+    ],
+    [
+      8,
+      5,
+      0,
+      9,
+      2,
+      "MASK"
+    ],
+    [
+      9,
+      3,
+      2,
+      5,
+      3,
+      "MASK"
+    ],
+    [
+      10,
+      6,
+      0,
+      7,
+      0,
+      "MASK"
+    ],
+    [
+      11,
+      10,
+      0,
+      9,
+      8,
+      "IMAGE"
+    ],
+    [
+      12,
+      11,
+      0,
+      9,
+      10,
+      "IMAGE"
+    ],
+    [
+      13,
+      3,
+      1,
+      13,
+      0,
+      "MASK"
+    ],
+    [
+      14,
+      7,
+      0,
+      9,
+      1,
+      "IMAGE"
+    ],
+    [
+      15,
+      8,
+      0,
+      9,
+      11,
+      "STRING"
+    ],
+    [
+      16,
+      9,
+      0,
+      12,
+      0,
+      "STRING"
+    ],
+    [
+      17,
+      2,
+      0,
+      15,
+      1,
+      "IMAGE"
+    ],
+    [
+      18,
+      9,
+      0,
+      14,
+      0,
+      "STRING"
+    ],
+    [
+      19,
+      9,
+      0,
+      15,
+      0,
+      "STRING"
+    ],
+    [
+      20,
+      4,
+      0,
+      5,
+      5,
+      "MASK"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "① 輸入圖片與選用差分／小分鏡",
+      "bounding": [
+        20,
+        230,
+        380,
+        1220
+      ],
+      "color": "#3f789e",
+      "font_size": 24
+    },
+    {
+      "id": 2,
+      "title": "② 自動偵測、深度圖、髮衣與彈性遮罩、時間軸",
+      "bounding": [
+        440,
+        230,
+        420,
+        1250
+      ],
+      "color": "#a1309b",
+      "font_size": 24
+    },
+    {
+      "id": 3,
+      "title": "③ 進階演出場景 Pro 組裝",
+      "bounding": [
+        900,
+        230,
+        460,
+        640
+      ],
+      "color": "#6a8f4e",
+      "font_size": 24
+    },
+    {
+      "id": 4,
+      "title": "④ 輸出與選用 MP4 / Wallpaper Engine",
+      "bounding": [
+        1400,
+        230,
+        440,
+        1040
+      ],
+      "color": "#b58b2a",
+      "font_size": 24
+    }
+  ],
+  "config": {},
+  "extra": {
+    "title": "Cinematic Scene Pro (Auto Masks, Depth & Timeline)"
+  },
+  "version": 0.4
+}
